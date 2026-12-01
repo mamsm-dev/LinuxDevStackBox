@@ -157,16 +157,22 @@ export function AboutPage() {
               {t("about.tagline")}
             </p>
           </div>
-          <div>
+          <div className="space-y-1">
             <p className="font-semibold">
-              {t("about.author", "Author")}: <a href="https://www.nomadprogrammer.in/" className="underline underline-offset-4" onClick={(event) => { event.preventDefault(); void openExternalUrl("https://www.nomadprogrammer.in/"); }}>Nomad Programmer</a>
+              {t("about.maintainer", "Linux port")}:{" "}
+              <a href="https://github.com/mamsm-dev" className="underline underline-offset-4" onClick={(event) => { event.preventDefault(); void openExternalUrl("https://github.com/mamsm-dev"); }}>mamsm-dev</a>
             </p>
-            <p className="text-sm text-muted-foreground">hello@devstackbox.com</p>
             <p className="text-sm text-muted-foreground">
-              {t("about.linuxPort", "LinuxDevStackBox is a Linux port of DevStackBox.")}{" "}
-              <a href={URLS.githubRepo} className="underline underline-offset-4" onClick={(event) => { event.preventDefault(); void openExternalUrl(URLS.githubRepo); }}>
+              {t("about.originalBy", "Based on DevStackBox by")}{" "}
+              <a href="https://www.nomadprogrammer.in/" className="underline underline-offset-4" onClick={(event) => { event.preventDefault(); void openExternalUrl("https://www.nomadprogrammer.in/"); }}>Nomad Programmer</a>
+              {" · "}
+              <a href={URLS.originalRepo} className="underline underline-offset-4" onClick={(event) => { event.preventDefault(); void openExternalUrl(URLS.originalRepo); }}>
                 {t("about.originalProject", "Original project")}
               </a>
+            </p>
+            <p className="text-sm text-muted-foreground">
+              {t("about.license", "Free and open source under the MIT license.")}{" "}
+              {t("about.noTelemetry", "No telemetry; the only network request is the update check to GitHub.")}
             </p>
           </div>
 
