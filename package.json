@@ -1,6 +1,6 @@
 {
   "name": "linuxdevstackbox",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "A lightweight, portable, open-source local development environment for PHP developers on Linux (Linux port of DevStackBox)",
   "type": "module",
   "scripts": {

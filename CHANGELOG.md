@@ -4,6 +4,12 @@ All notable changes to LinuxDevStackBox (a Linux port of DevStackBox) are docume
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.2]
+
+### Changed
+
+- About page: shows the Linux port maintainer and credits the original DevStackBox author, states the MIT license and the no-telemetry policy, and its Website, Documentation, Download and GitHub buttons now point to this project (new documentation site on GitHub Pages).
+
 ## [0.2.1]
 
 ### Fixed
