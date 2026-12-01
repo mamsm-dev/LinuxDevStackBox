@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation - LinuxDevStackBox</title>
+  <meta name="description" content="User guide for LinuxDevStackBox: installation, projects, PHP versions, HTTPS, databases, backups, logs and troubleshooting.">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:title" content="Documentation - LinuxDevStackBox">
+  <meta property="og:description" content="User guide for LinuxDevStackBox: installation, projects, PHP versions, HTTPS, databases, backups, logs and troubleshooting.">
+  <meta property="og:image" content="assets/icon.png">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;var l=localStorage.getItem("lang");if(l==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl"}}catch(e){}</script>
+</head>
+<body class="docs-page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/><path d="m14 4-4 16"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M9.9 4.2A10 10 0 0 1 12 4c7 0 10 8 10 8a13 13 0 0 1-1.7 2.7"/><path d="M6.6 6.6A13 13 0 0 0 2 12s3 8 10 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="m2 2 20 20"/><path d="M14.1 14.1a3 3 0 0 1-4.2-4.2"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol><symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol></defs></svg>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="32" height="32"><span>LinuxDevStackBox</span></a>
+    <nav class="links" id="nav-links">
+      <a href="index.html#features" data-i18n="nav.features">Features</a>
+      <a href="index.html#install" data-i18n="nav.install">Install</a>
+      <a href="docs.html" class="cur" data-i18n="nav.docs">Docs</a>
+      <a href="index.html#download" data-i18n="nav.download">Download</a>
+      <a href="index.html#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme" type="button" aria-label="Theme" title="Theme"><svg class="i sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button class="btn ghost sm" id="lang" type="button" aria-label="Language">فارسی</button>
+      <a class="btn ghost sm gh" href="https://github.com/mamsm-dev/LinuxDevStackBox" target="_blank" rel="noopener"><svg class="i " aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span class="bars"></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap docs-layout">
+  <aside class="side" id="side">
+    <div class="search"><svg class="i " aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" data-i18n-ph="docs.search" placeholder="Search the docs…" aria-label="Search"></div>
+    <nav id="side-nav">
+<div class="side-group"><h5><span data-l="en">Getting started</span><span data-l="fa">شروع کار</span></h5>
+<a href="#install" data-id="install"><span data-l="en">Installation</span><span data-l="fa">نصب</span></a>
+<a href="#first-run" data-id="first-run"><span data-l="en">First launch</span><span data-l="fa">اولین اجرا</span></a>
+<a href="#updates" data-id="updates"><span data-l="en">Updates & upgrading</span><span data-l="fa">به‌روزرسانی</span></a>
+</div>
+<div class="side-group"><h5><span data-l="en">Projects</span><span data-l="fa">پروژه‌ها</span></h5>
+<a href="#projects" data-id="projects"><span data-l="en">Projects & virtual hosts</span><span data-l="fa">پروژه‌ها و ویرچوال‌هاست</span></a>
+<a href="#php" data-id="php"><span data-l="en">PHP versions & extensions</span><span data-l="fa">نسخه‌ها و اکستنشن‌های PHP</span></a>
+<a href="#https" data-id="https"><span data-l="en">Local HTTPS</span><span data-l="fa">HTTPS محلی</span></a>
+<a href="#xampp" data-id="xampp"><span data-l="en">Migrating from XAMPP</span><span data-l="fa">مهاجرت از XAMPP</span></a>
+</div>
+<div class="side-group"><h5><span data-l="en">Using the app</span><span data-l="fa">کار با برنامه</span></h5>
+<a href="#services" data-id="services"><span data-l="en">Dashboard, services & tray</span><span data-l="fa">داشبورد، سرویس‌ها و سینی سیستم</span></a>
+<a href="#databases" data-id="databases"><span data-l="en">Databases & users</span><span data-l="fa">پایگاه داده و کاربران</span></a>
+<a href="#backups" data-id="backups"><span data-l="en">Backups & restore</span><span data-l="fa">بکاپ و بازیابی</span></a>
+<a href="#config" data-id="config"><span data-l="en">Configuration editor</span><span data-l="fa">ویرایشگر تنظیمات</span></a>
+<a href="#logs" data-id="logs"><span data-l="en">Logs</span><span data-l="fa">لاگ‌ها</span></a>
+<a href="#terminal" data-id="terminal"><span data-l="en">Terminal</span><span data-l="fa">ترمینال</span></a>
+<a href="#security" data-id="security"><span data-l="en">Security checks</span><span data-l="fa">بررسی امنیتی</span></a>
+<a href="#settings" data-id="settings"><span data-l="en">Settings</span><span data-l="fa">تنظیمات</span></a>
+</div>
+<div class="side-group"><h5><span data-l="en">Reference</span><span data-l="fa">مرجع</span></h5>
+<a href="#ports" data-id="ports"><span data-l="en">Ports & networking</span><span data-l="fa">پورت‌ها و شبکه</span></a>
+<a href="#paths" data-id="paths"><span data-l="en">Files & folders</span><span data-l="fa">فایل‌ها و پوشه‌ها</span></a>
+<a href="#troubleshooting" data-id="troubleshooting"><span data-l="en">Troubleshooting</span><span data-l="fa">عیب‌یابی</span></a>
+<a href="#faq" data-id="faq"><span data-l="en">FAQ</span><span data-l="fa">پرسش‌های پرتکرار</span></a>
+<a href="#uninstall" data-id="uninstall"><span data-l="en">Uninstall</span><span data-l="fa">حذف نصب</span></a>
+</div>
+    </nav>
+  </aside>
+
+  <main class="docs-main" id="top">
+    <button class="btn ghost sm side-toggle" id="side-toggle" type="button" aria-expanded="false"><svg class="i " aria-hidden="true"><use href="#i-list"/></svg><span data-i18n="docs.contents">Contents</span></button>
+    <header class="docs-head">
+      <h1 data-i18n="docs.title">Documentation</h1>
+      <p class="lead" data-i18n="docs.lead">Everything about installing and using LinuxDevStackBox. Adapted for Linux from the original <a href="https://www.devstackbox.com/docs" target="_blank" rel="noopener">DevStackBox documentation</a>.</p>
+    </header>
+    <p class="muted center none" id="none" data-i18n="docs.none">No sections match your search.</p>
+<section class="doc" id="install">
+  <p class="doc-group"><span data-l="en">Getting started</span><span data-l="fa">شروع کار</span></p>
+  <h2><span data-l="en">Installation</span><span data-l="fa">نصب</span></h2>
+  <div class="prose" data-l="en"><p>Download the package for your distribution from the <a href="https://github.com/mamsm-dev/LinuxDevStackBox/releases/latest" target="_blank" rel="noopener">latest release</a>. Native packages (<code>.deb</code>, <code>.rpm</code>, Arch) install Apache, MariaDB/MySQL and <code>php-cgi</code> as dependencies. The AppImage does not bundle them.</p>
+<table><tr><th>Distribution</th><th>Package</th><th>Command</th></tr>
+<tr><td>Debian / Ubuntu / Mint</td><td><code>.deb</code></td><td><code>sudo apt install ./LinuxDevStackBox_*.deb</code></td></tr>
+<tr><td>Fedora / openSUSE / RHEL</td><td><code>.rpm</code></td><td><code>sudo dnf install ./LinuxDevStackBox-*.rpm</code></td></tr>
+<tr><td>Arch / Manjaro / EndeavourOS</td><td><code>.pkg.tar.zst</code></td><td><code>sudo pacman -U linuxdevstackbox-*.pkg.tar.zst</code></td></tr>
+<tr><td>Any distribution</td><td><code>.AppImage</code></td><td><code>chmod +x LinuxDevStackBox_*.AppImage &amp;&amp; ./LinuxDevStackBox_*.AppImage</code></td></tr></table>
+<h4>AppImage prerequisites</h4>
+<pre class="code">sudo apt install apache2 mariadb-server php-cgi php-cli php-mysql   # Debian/Ubuntu
+sudo pacman -S apache mariadb php php-cgi                           # Arch</pre>
+<p>Or run <code>bash scripts/install-deps.sh</code> from the source repository; it also disables the distribution's own Apache/MariaDB services so they do not fight for port 3306.</p>
+<div class="note"><b>AppImage not starting?</b> Install FUSE (<code>libfuse2</code>). A blank window can be fixed by launching with <code>WEBKIT_DISABLE_DMABUF_RENDERER=1</code>.</div>
+<p>Verify downloads with <code>SHA256SUMS.txt</code> from the same release: <code>sha256sum -c SHA256SUMS.txt --ignore-missing</code>.</p></div>
+  <div class="prose" data-l="fa"><p>بسته‌ی مخصوص توزیع خود را از <a href="https://github.com/mamsm-dev/LinuxDevStackBox/releases/latest" target="_blank" rel="noopener">آخرین ریلیز</a> دانلود کنید. بسته‌های بومی (<code>.deb</code>، <code>.rpm</code> و Arch) برنامه‌های Apache، MariaDB/MySQL و <code>php-cgi</code> را به‌عنوان وابستگی نصب می‌کنند. AppImage آن‌ها را همراه ندارد.</p>
+<table><tr><th>توزیع</th><th>بسته</th><th>دستور</th></tr>
+<tr><td>Debian / Ubuntu / Mint</td><td><code>.deb</code></td><td><code>sudo apt install ./LinuxDevStackBox_*.deb</code></td></tr>
+<tr><td>Fedora / openSUSE / RHEL</td><td><code>.rpm</code></td><td><code>sudo dnf install ./LinuxDevStackBox-*.rpm</code></td></tr>
+<tr><td>Arch / Manjaro / EndeavourOS</td><td><code>.pkg.tar.zst</code></td><td><code>sudo pacman -U linuxdevstackbox-*.pkg.tar.zst</code></td></tr>
+<tr><td>هر توزیع</td><td><code>.AppImage</code></td><td><code>chmod +x LinuxDevStackBox_*.AppImage &amp;&amp; ./LinuxDevStackBox_*.AppImage</code></td></tr></table>
+<h4>پیش‌نیاز AppImage</h4>
+<pre class="code">sudo apt install apache2 mariadb-server php-cgi php-cli php-mysql   # Debian/Ubuntu
+sudo pacman -S apache mariadb php php-cgi                           # Arch</pre>
+<p>یا در مخزن سورس <code>bash scripts/install-deps.sh</code> را اجرا کنید؛ این اسکریپت سرویس‌های Apache/MariaDB خود توزیع را هم غیرفعال می‌کند تا برای پورت ۳۳۰۶ با برنامه رقابت نکنند.</p>
+<div class="note"><b>AppImage اجرا نمی‌شود؟</b> FUSE را نصب کنید (<code>libfuse2</code>). اگر پنجره خالی بود، با <code>WEBKIT_DISABLE_DMABUF_RENDERER=1</code> اجرا کنید.</div>
+<p>برای اطمینان از سالم بودن فایل، فایل <code>SHA256SUMS.txt</code> همان ریلیز را بررسی کنید: <code>sha256sum -c SHA256SUMS.txt --ignore-missing</code>.</p></div>
+</section>
+<section class="doc" id="first-run">
+  <p class="doc-group"><span data-l="en">Getting started</span><span data-l="fa">شروع کار</span></p>
+  <h2><span data-l="en">First launch</span><span data-l="fa">اولین اجرا</span></h2>
+  <div class="prose" data-l="en"><p>Open LinuxDevStackBox from your application menu. The welcome dialog offers <b>Start all services</b> or <b>Explore first</b>. Closing it does not install anything.</p>
+<ol><li>Start <b>Apache</b> and <b>MySQL</b> from the Dashboard.</li><li>Open <code>http://localhost:8080/</code> for the default site and <code>http://localhost:8080/phpmyadmin/</code> for phpMyAdmin (user <code>root</code>, empty password by default).</li><li>Put your PHP files in <code>~/LinuxDevStackBox/www</code>.</li></ol>
+<p>A <i>Running</i> badge means the managed process is up; it does not prove that every site or database request succeeds. PHP is a runtime used by Apache and terminals, so it shows <i>Ready</i> instead of Running.</p>
+<div class="note">Press <kbd>Ctrl</kbd>+<kbd>P</kbd> to open the command palette and jump to any screen or service action.</div></div>
+  <div class="prose" data-l="fa"><p>LinuxDevStackBox را از منوی برنامه‌ها باز کنید. پنجره‌ی خوش‌آمد دو گزینه دارد: <b>روشن کردن همه‌ی سرویس‌ها</b> یا <b>اول بررسی کنم</b>. بستن آن چیزی نصب نمی‌کند.</p>
+<ol><li>در داشبورد <b>Apache</b> و <b>MySQL</b> را روشن کنید.</li><li>آدرس <code>http://localhost:8080/</code> سایت پیش‌فرض و <code>http://localhost:8080/phpmyadmin/</code> phpMyAdmin است (کاربر <code>root</code> و به‌طور پیش‌فرض بدون رمز).</li><li>فایل‌های PHP را در <code>~/LinuxDevStackBox/www</code> بگذارید.</li></ol>
+<p>نشان <i>Running</i> یعنی فرایند مدیریت‌شده بالاست؛ این ثابت نمی‌کند که هر درخواست سایت یا دیتابیس موفق است. PHP یک runtime است که Apache و ترمینال از آن استفاده می‌کنند، برای همین به‌جای Running نشان <i>Ready</i> دارد.</p>
+<div class="note">با <kbd>Ctrl</kbd>+<kbd>P</kbd> پالت فرمان باز می‌شود و می‌توانید سریع به هر صفحه یا عمل سرویس بروید.</div></div>
+</section>
+<section class="doc" id="updates">
+  <p class="doc-group"><span data-l="en">Getting started</span><span data-l="fa">شروع کار</span></p>
+  <h2><span data-l="en">Updates & upgrading</span><span data-l="fa">به‌روزرسانی</span></h2>
+  <div class="prose" data-l="en"><p>On launch (and every few hours) the app checks the <a href="https://github.com/mamsm-dev/LinuxDevStackBox/releases/latest" target="_blank" rel="noopener">latest GitHub release</a>. If a newer version exists you are notified and asked whether to update. You can also use <b>About → Check for updates</b>.</p>
+<ul><li><b>.deb / .rpm / Arch:</b> the package is downloaded, verified against <code>SHA256SUMS.txt</code> and installed through <code>pkexec</code> (your password is requested by polkit).</li><li><b>AppImage:</b> the file replaces itself with the new version.</li></ul>
+<p>Your data survives upgrades: configuration, logs and databases live in <code>~/.local/share/linuxdevstackbox</code>, projects in <code>~/LinuxDevStackBox/www</code>. Make a <a href="#backups">full backup</a> before a major upgrade. If verification fails, do not bypass it; download the package manually from the release page.</p>
+<p>The only network request the app makes is this check against the public GitHub API. Auto-checks can be turned off in <b>Settings</b>.</p></div>
+  <div class="prose" data-l="fa"><p>هنگام اجرا (و هر چند ساعت یک‌بار) برنامه <a href="https://github.com/mamsm-dev/LinuxDevStackBox/releases/latest" target="_blank" rel="noopener">آخرین ریلیز گیت‌هاب</a> را بررسی می‌کند. اگر نسخه‌ی جدیدتری باشد اطلاع می‌دهد و می‌پرسد به‌روزرسانی کند یا نه. از <b>About ← Check for updates</b> هم می‌توانید دستی بررسی کنید.</p>
+<ul><li><b>.deb / .rpm / Arch:</b> بسته دانلود، با <code>SHA256SUMS.txt</code> تأیید و با <code>pkexec</code> نصب می‌شود (polkit رمز شما را می‌پرسد).</li><li><b>AppImage:</b> فایل خودش را با نسخه‌ی جدید جایگزین می‌کند.</li></ul>
+<p>داده‌های شما بعد از به‌روزرسانی می‌مانند: تنظیمات، لاگ‌ها و دیتابیس‌ها در <code>~/.local/share/linuxdevstackbox</code> و پروژه‌ها در <code>~/LinuxDevStackBox/www</code> هستند. پیش از به‌روزرسانی‌های بزرگ یک <a href="#backups">بکاپ کامل</a> بگیرید. اگر تأیید فایل شکست خورد آن را دور نزنید؛ بسته را دستی از صفحه‌ی ریلیز دانلود کنید.</p>
+<p>تنها درخواست شبکه‌ی برنامه همین بررسی از API عمومی گیت‌هاب است. بررسی خودکار را از <b>Settings</b> می‌توانید خاموش کنید.</p></div>
+</section>
+<section class="doc" id="projects">
+  <p class="doc-group"><span data-l="en">Projects</span><span data-l="fa">پروژه‌ها</span></p>
+  <h2><span data-l="en">Projects & virtual hosts</span><span data-l="fa">پروژه‌ها و ویرچوال‌هاست</span></h2>
+  <div class="prose" data-l="en"><p>Projects can live in any folder you can read; connecting one does not copy or move files. The default <code>~/LinuxDevStackBox/www</code> folder is used by <code>localhost</code> and new projects.</p>
+<h4>Connect a website</h4>
+<ol><li>Open <b>Projects → Add project / site</b> and choose the folder.</li><li>Pick a unique <code>.test</code> hostname (no scheme, port or path) and optional aliases.</li><li>Check the document root. For Laravel choose <code>public/</code>, not the repository root.</li><li>Optionally enable HTTPS, save and start Apache. Editing <code>/etc/hosts</code> asks for your password through polkit (<code>pkexec</code>).</li></ol>
+<p>Disabling a site keeps its record; disconnecting removes its configuration but never deletes your files or databases. Projects and Apache virtual hosts edit the same records.</p>
+<h4>Per-project PHP</h4>
+<p>In <b>Manage project → PHP &amp; tools</b> choose an installed PHP version or <i>Use global default</i>. A pinned version serves that site's HTTP and HTTPS independently. The terminal still uses the global PHP.</p>
+<div class="note"><b>Parent .htaccess errors:</b> <code>.htaccess</code> files above a site's document root are ignored, so an error such as <code>&lt;IfModule not allowed here</code> from a parent folder cannot break Laravel.</div>
+<div class="note">Full backups include <code>www</code> but not project folders elsewhere. Back those up separately.</div></div>
+  <div class="prose" data-l="fa"><p>پروژه‌ها می‌توانند در هر پوشه‌ی قابل‌خواندن باشند؛ وصل کردن یک پروژه فایل‌ها را کپی یا جابه‌جا نمی‌کند. پوشه‌ی پیش‌فرض <code>~/LinuxDevStackBox/www</code> برای <code>localhost</code> و پروژه‌های جدید استفاده می‌شود.</p>
+<h4>وصل کردن یک وب‌سایت</h4>
+<ol><li>از <b>Projects ← Add project / site</b> پوشه را انتخاب کنید.</li><li>یک نام میزبان یکتا با پسوند <code>.test</code> بدهید (بدون http، پورت یا مسیر) و در صورت نیاز alias اضافه کنید.</li><li>Document root را بررسی کنید. برای Laravel پوشه‌ی <code>public/</code> را انتخاب کنید، نه ریشه‌ی مخزن.</li><li>در صورت نیاز HTTPS را فعال و ذخیره کنید و Apache را روشن کنید. ویرایش <code>/etc/hosts</code> از طریق polkit (<code>pkexec</code>) رمز شما را می‌پرسد.</li></ol>
+<p>غیرفعال کردن یک سایت، رکوردش را نگه می‌دارد؛ قطع اتصال تنظیمات را پاک می‌کند ولی هرگز فایل‌ها و دیتابیس‌های شما را حذف نمی‌کند. «پروژه‌ها» و «ویرچوال‌هاست‌های Apache» یک رکورد مشترک را ویرایش می‌کنند.</p>
+<h4>نسخه‌ی PHP هر پروژه</h4>
+<p>در <b>Manage project ← PHP &amp; tools</b> یکی از نسخه‌های نصب‌شده یا <i>Use global default</i> را انتخاب کنید. نسخه‌ی انتخابی، HTTP و HTTPS همان سایت را جدا از بقیه سرویس می‌دهد. ترمینال همچنان از PHP سراسری استفاده می‌کند.</p>
+<div class="note"><b>خطای .htaccess والد:</b> فایل‌های <code>.htaccess</code> بالاتر از document root نادیده گرفته می‌شوند، پس خطایی مثل <code>&lt;IfModule not allowed here</code> از پوشه‌ی بالاتر نمی‌تواند Laravel را از کار بیندازد.</div>
+<div class="note">بکاپ کامل شامل <code>www</code> است ولی پروژه‌های خارج از آن را شامل نمی‌شود. آن‌ها را جدا بکاپ بگیرید.</div></div>
+</section>
+<section class="doc" id="php">
+  <p class="doc-group"><span data-l="en">Projects</span><span data-l="fa">پروژه‌ها</span></p>
+  <h2><span data-l="en">PHP versions & extensions</span><span data-l="fa">نسخه‌ها و اکستنشن‌های PHP</span></h2>
+  <div class="prose" data-l="en"><p>LinuxDevStackBox detects every PHP installed by your distribution (PHP 8.2–8.5) and does not download PHP builds itself. Add a version with your package manager and it appears under <b>Services → PHP → Versions</b>.</p>
+<pre class="code">sudo apt install php8.4-cgi php8.4-cli php8.4-mysql   # Debian/Ubuntu (Ondřej PPA for extra versions)
+sudo dnf install php-cgi php-cli php-mysqlnd           # Fedora</pre>
+<ul><li><b>Set as default</b> changes the global runtime used by the default site and the terminal. Reopen terminals afterwards.</li><li><b>Extensions</b> lists modules of the default runtime. Toggle switchable modules, then restart Apache. Built-in modules cannot be toggled.</li><li><b>php.ini</b> edits the user copy at <code>~/.local/share/linuxdevstackbox/config/php.ini</code>.</li></ul>
+<p>If a framework reports a missing extension, check the PHP version that actually serves that website (a pinned version has its own ini) before changing more files. Install missing modules with your package manager (for example <code>php-mbstring</code>, <code>php-gd</code>, <code>php-intl</code>, <code>php-zip</code>).</p></div>
+  <div class="prose" data-l="fa"><p>LinuxDevStackBox همه‌ی نسخه‌های PHP نصب‌شده توسط توزیع شما (PHP ۸.۲ تا ۸.۵) را پیدا می‌کند و خودش PHP دانلود نمی‌کند. یک نسخه را با مدیر بسته نصب کنید تا در <b>Services ← PHP ← Versions</b> ظاهر شود.</p>
+<pre class="code">sudo apt install php8.4-cgi php8.4-cli php8.4-mysql   # Debian/Ubuntu (برای نسخه‌های بیشتر PPA سرژ Ondřej)
+sudo dnf install php-cgi php-cli php-mysqlnd           # Fedora</pre>
+<ul><li><b>Set as default</b> نسخه‌ی سراسری سایت پیش‌فرض و ترمینال را عوض می‌کند. بعدش ترمینال‌ها را دوباره باز کنید.</li><li><b>Extensions</b> ماژول‌های نسخه‌ی پیش‌فرض را نشان می‌دهد. ماژول‌های قابل‌تغییر را روشن/خاموش کنید و Apache را ری‌استارت کنید. ماژول‌های داخلی قابل تغییر نیستند.</li><li><b>php.ini</b> نسخه‌ی کاربر را در <code>~/.local/share/linuxdevstackbox/config/php.ini</code> ویرایش می‌کند.</li></ul>
+<p>اگر فریم‌ورک از نبود یک اکستنشن خبر داد، اول بررسی کنید کدام نسخه‌ی PHP واقعاً آن سایت را سرویس می‌دهد (نسخه‌ی انتخابی ini جدا دارد) و بعد فایل‌های بیشتری را تغییر دهید. ماژول‌های کم را با مدیر بسته نصب کنید (مثلاً <code>php-mbstring</code>، <code>php-gd</code>، <code>php-intl</code>، <code>php-zip</code>).</p></div>
+</section>
+<section class="doc" id="https">
+  <p class="doc-group"><span data-l="en">Projects</span><span data-l="fa">پروژه‌ها</span></p>
+  <h2><span data-l="en">Local HTTPS</span><span data-l="fa">HTTPS محلی</span></h2>
+  <div class="prose" data-l="en"><p>Open <b>Services → Apache → HTTPS / SSL</b> to set up or repair HTTPS. The app creates a local certificate authority with <code>openssl</code>, issues certificates for <code>localhost</code> and for each project hostname, and trusts the CA through your distribution's tooling (<code>update-ca-certificates</code> or <code>update-ca-trust</code>) after a polkit prompt. Browsers using their own NSS store (Firefox, Chromium) need the <code>nss</code> tools installed to import it.</p>
+<ol><li>Review the HTTPS status and port (8443 by default).</li><li>Run setup or repair and approve the password prompt.</li><li>Restart Apache and open the displayed HTTPS URL.</li><li>For a project, enable HTTPS in <b>Manage project</b> and open its exact hostname.</li></ol>
+<p>Trust and website health are separate: a trusted connection can still return 404 or 500. Check the document root, entry file and logs. Never share the CA private key. Full backups exclude certificate material, so repair HTTPS after a restore.</p></div>
+  <div class="prose" data-l="fa"><p>برای راه‌اندازی یا تعمیر HTTPS به <b>Services ← Apache ← HTTPS / SSL</b> بروید. برنامه با <code>openssl</code> یک مرجع گواهی محلی می‌سازد، برای <code>localhost</code> و نام میزبان هر پروژه گواهی صادر می‌کند و بعد از درخواست رمز polkit، CA را با ابزار توزیع شما (<code>update-ca-certificates</code> یا <code>update-ca-trust</code>) معتبر می‌کند. مرورگرهایی که فروشگاه NSS خودشان را دارند (Firefox و Chromium) برای وارد کردن آن به ابزارهای <code>nss</code> نیاز دارند.</p>
+<ol><li>وضعیت HTTPS و پورت را ببینید (پیش‌فرض ۸۴۴۳).</li><li>راه‌اندازی یا تعمیر را اجرا و رمز را تأیید کنید.</li><li>Apache را ری‌استارت کنید و آدرس HTTPS نمایش‌داده‌شده را باز کنید.</li><li>برای یک پروژه، HTTPS را در <b>Manage project</b> فعال کنید و دقیقاً همان نام میزبان را باز کنید.</li></ol>
+<p>اعتماد به گواهی و سلامت سایت دو چیز جداست: یک اتصال معتبر هم می‌تواند 404 یا 500 بدهد. document root، فایل ورودی و لاگ‌ها را بررسی کنید. کلید خصوصی CA را هرگز منتشر نکنید. بکاپ کامل مواد گواهی را شامل نمی‌شود، پس بعد از بازیابی HTTPS را تعمیر کنید.</p></div>
+</section>
+<section class="doc" id="xampp">
+  <p class="doc-group"><span data-l="en">Projects</span><span data-l="fa">پروژه‌ها</span></p>
+  <h2><span data-l="en">Migrating from XAMPP</span><span data-l="fa">مهاجرت از XAMPP</span></h2>
+  <div class="prose" data-l="en"><p>Two options: connect your existing folder in place (<b>Projects → Add project</b>), or copy files with <b>Settings → Import from XAMPP</b>, which scans <code>/opt/lampp</code> (also <code>/opt/xampp</code> and <code>/usr/local/xampp</code>) and copies <code>htdocs</code> into <code>www</code>. Existing files with the same name are skipped, never overwritten.</p>
+<ol><li>Back up the project and export its databases as SQL from XAMPP.</li><li>Import the SQL through <b>Databases → Import &amp; Export</b>. MariaDB/MySQL data directories are not interchangeable, so do not copy them.</li><li>Update the application's database settings and test the site.</li></ol>
+<p>Two servers cannot share a port. Stop XAMPP (<code>sudo /opt/lampp/lampp stop</code>) before starting LinuxDevStackBox on the same ports, or keep different ports.</p></div>
+  <div class="prose" data-l="fa"><p>دو راه دارید: پوشه‌ی موجود را همان‌جا وصل کنید (<b>Projects ← Add project</b>) یا با <b>Settings ← Import from XAMPP</b> فایل‌ها را کپی کنید؛ این گزینه <code>/opt/lampp</code> (و <code>/opt/xampp</code> و <code>/usr/local/xampp</code>) را اسکن می‌کند و <code>htdocs</code> را در <code>www</code> کپی می‌کند. فایل‌های هم‌نام موجود رد می‌شوند و هرگز بازنویسی نمی‌شوند.</p>
+<ol><li>از پروژه بکاپ بگیرید و دیتابیس‌ها را از XAMPP به‌صورت SQL اکسپورت کنید.</li><li>SQL را از <b>Databases ← Import &amp; Export</b> وارد کنید. پوشه‌های داده‌ی MariaDB/MySQL قابل تعویض با هم نیستند، پس کپی‌شان نکنید.</li><li>تنظیمات دیتابیس برنامه را به‌روز کنید و سایت را تست کنید.</li></ol>
+<p>دو سرور نمی‌توانند یک پورت را با هم داشته باشند. قبل از اجرای LinuxDevStackBox روی همان پورت‌ها XAMPP را خاموش کنید (<code>sudo /opt/lampp/lampp stop</code>) یا پورت‌ها را متفاوت نگه دارید.</p></div>
+</section>
+<section class="doc" id="services">
+  <p class="doc-group"><span data-l="en">Using the app</span><span data-l="fa">کار با برنامه</span></p>
+  <h2><span data-l="en">Dashboard, services & tray</span><span data-l="fa">داشبورد، سرویس‌ها و سینی سیستم</span></h2>
+  <div class="prose" data-l="en"><p>The <b>Dashboard</b> summarizes Apache, MySQL, the global PHP runtime, connected hosts and recent logs. <b>Start All</b> / <b>Stop All</b> act on the managed servers; controls prevent overlapping transitions.</p>
+<ul><li><b>Start / Stop / Restart</b> on <b>Services</b> manage Apache and MySQL individually. If startup fails, read the error; pressing Start repeatedly will not fix a port or configuration problem.</li><li><b>Restart</b> interrupts requests and database connections.</li><li>The Apache card opens localhost; the phpMyAdmin action needs both Apache and MySQL running.</li><li><b>Tray:</b> with <i>Minimize to tray on close</i> the window hides and the tray icon offers service actions and Quit. Use <b>Stop All</b> and check the status if you need the stack shut down.</li></ul>
+<p>The app runs its own Apache and MariaDB/MySQL instances. It never stops or kills the ones started by systemd; processes are matched by their executable path.</p></div>
+  <div class="prose" data-l="fa"><p><b>داشبورد</b> خلاصه‌ی Apache، MySQL، PHP سراسری، میزبان‌های وصل‌شده و لاگ‌های اخیر را نشان می‌دهد. <b>Start All</b> و <b>Stop All</b> روی سرورهای مدیریت‌شده عمل می‌کنند و کنترل‌ها از تداخل تغییر وضعیت‌ها جلوگیری می‌کنند.</p>
+<ul><li><b>Start / Stop / Restart</b> در صفحه‌ی <b>Services</b> هر یک از Apache و MySQL را جدا مدیریت می‌کنند. اگر شروع شکست خورد خطا را بخوانید؛ چندبار زدن Start مشکل پورت یا تنظیمات را حل نمی‌کند.</li><li><b>Restart</b> درخواست‌ها و اتصال‌های دیتابیس را قطع می‌کند.</li><li>کارت Apache، localhost را باز می‌کند؛ گزینه‌ی phpMyAdmin به روشن بودن هر دو سرویس نیاز دارد.</li><li><b>سینی سیستم:</b> با <i>Minimize to tray on close</i> پنجره پنهان می‌شود و آیکون سینی، عملیات سرویس‌ها و Quit را دارد. اگر خاموش بودن کل مجموعه مهم است از <b>Stop All</b> استفاده و وضعیت را بررسی کنید.</li></ul>
+<p>برنامه نمونه‌های Apache و MariaDB/MySQL مخصوص خودش را اجرا می‌کند و هرگز نمونه‌های systemd را متوقف یا kill نمی‌کند؛ فرایندها بر اساس مسیر فایل اجرایی شناسایی می‌شوند.</p></div>
+</section>
+<section class="doc" id="databases">
+  <p class="doc-group"><span data-l="en">Using the app</span><span data-l="fa">کار با برنامه</span></p>
+  <h2><span data-l="en">Databases & users</span><span data-l="fa">پایگاه داده و کاربران</span></h2>
+  <div class="prose" data-l="en"><p>Start MySQL before opening <b>Databases</b>. The workspace has three tabs: <b>Databases</b>, <b>Users</b> and <b>Import &amp; Export</b>.</p>
+<ul><li><b>Create</b> a database (optionally with a character set/collation). Deleting requires typing the exact name; system schemas are protected. Creating a database does not connect a project to it.</li><li><b>Users</b> are a name plus a host (<code>app@localhost</code> and <code>app@%</code> are different accounts). Creating a user does not grant privileges; use <b>Database permissions</b> (Read only, or Read/write) afterwards. Anything advanced goes to phpMyAdmin.</li><li>Sizes and row counts are estimates. Lists refresh in the background and are marked stale when MySQL stops.</li></ul>
+<div class="note"><b>Root password:</b> a fresh install has an empty <code>root</code> password. Set one from the Users screen; the startup reminder alone does not change anything. After changing it elsewhere, the app's stored credential can fall out of sync.</div>
+<p>Authentication failures are different from an empty list: confirm MySQL is running and the port and credentials are correct. Never create a new empty data directory to “fix” a login problem.</p></div>
+  <div class="prose" data-l="fa"><p>پیش از باز کردن <b>Databases</b> MySQL را روشن کنید. این بخش سه تب دارد: <b>Databases</b>، <b>Users</b> و <b>Import &amp; Export</b>.</p>
+<ul><li>می‌توانید دیتابیس <b>بسازید</b> (در صورت تمایل با charset/collation). حذف نیازمند تایپ نام دقیق است و schemaهای سیستمی محافظت می‌شوند. ساخت دیتابیس، پروژه‌ای را به آن وصل نمی‌کند.</li><li><b>کاربران</b> ترکیب نام و میزبان‌اند (<code>app@localhost</code> و <code>app@%</code> دو حساب متفاوت‌اند). ساخت کاربر، دسترسی نمی‌دهد؛ بعدش از <b>Database permissions</b> (فقط‌خواندنی یا خواندن/نوشتن) استفاده کنید. موارد پیشرفته‌تر را در phpMyAdmin انجام دهید.</li><li>اندازه‌ها و تعداد ردیف‌ها تخمینی‌اند. فهرست‌ها در پس‌زمینه تازه می‌شوند و وقتی MySQL خاموش است با برچسب «قدیمی» دیده می‌شوند.</li></ul>
+<div class="note"><b>رمز root:</b> نصب تازه رمز <code>root</code> خالی دارد. از صفحه‌ی Users یکی بگذارید؛ فقط یادآوری شروع برنامه چیزی را عوض نمی‌کند. اگر رمز را جای دیگری عوض کنید، اعتبار ذخیره‌شده‌ی برنامه ممکن است ناهماهنگ شود.</div>
+<p>خطای احراز هویت با «فهرست خالی» فرق دارد: روشن بودن MySQL و درستی پورت و اعتبارنامه را بررسی کنید. هرگز برای «حل» مشکل ورود، یک پوشه‌ی داده‌ی خالی تازه نسازید.</p></div>
+</section>
+<section class="doc" id="backups">
+  <p class="doc-group"><span data-l="en">Using the app</span><span data-l="fa">کار با برنامه</span></p>
+  <h2><span data-l="en">Backups & restore</span><span data-l="fa">بکاپ و بازیابی</span></h2>
+  <div class="prose" data-l="en"><h4>SQL import, export and backups</h4>
+<p>Use <b>Databases → Import &amp; Export</b> to export selected databases, import <code>.sql</code> (or zipped) files by streaming them natively, and keep per-database backups. Large imports through phpMyAdmin may fail on PHP upload limits (“no data received”); the native import avoids that. A SQL import can leave partial changes if it fails, so keep the source and the error before retrying. Dumps with their own <code>USE</code> statements are not limited by the selected database.</p>
+<h4>Full backup</h4>
+<p><b>Settings → Backup &amp; Restore</b> creates a ZIP in <code>~/.local/share/linuxdevstackbox/backups/full</code>.</p>
+<table><tr><th>Content</th><th>Included</th></tr>
+<tr><td>User configuration</td><td>Yes (except HTTPS/SSL material)</td></tr>
+<tr><td><code>~/LinuxDevStackBox/www</code></td><td>Yes</td></tr>
+<tr><td>MySQL dump</td><td>Only if MySQL is running and the dump succeeds</td></tr>
+<tr><td>Projects outside <code>www</code>, logs, certificates</td><td>No</td></tr></table>
+<p>Read any <i>MySQL skipped</i> warning: a ZIP without SQL is not a database backup. Restoring overwrites matching files and executes the included SQL; it is not an all-or-nothing rollback, so keep a copy of the current state first. Copy important archives to other storage.</p></div>
+  <div class="prose" data-l="fa"><h4>ایمپورت، اکسپورت و بکاپ SQL</h4>
+<p>از <b>Databases ← Import &amp; Export</b> برای اکسپورت دیتابیس‌های انتخاب‌شده، ایمپورت فایل‌های <code>.sql</code> (یا زیپ‌شده) به‌صورت استریم بومی و نگهداری بکاپ هر دیتابیس استفاده کنید. ایمپورت‌های بزرگ از طریق phpMyAdmin ممکن است به محدودیت آپلود PHP بخورند («no data received»)؛ ایمپورت بومی این مشکل را ندارد. اگر ایمپورت SQL شکست بخورد ممکن است تغییرات نیمه‌کاره بماند؛ پیش از تلاش دوباره، فایل مبدأ و خطا را نگه دارید. دامپ‌هایی که خودشان دستور <code>USE</code> دارند به دیتابیس انتخاب‌شده محدود نیستند.</p>
+<h4>بکاپ کامل</h4>
+<p><b>Settings ← Backup &amp; Restore</b> یک ZIP در <code>~/.local/share/linuxdevstackbox/backups/full</code> می‌سازد.</p>
+<table><tr><th>محتوا</th><th>شامل می‌شود؟</th></tr>
+<tr><td>تنظیمات کاربر</td><td>بله (به‌جز مواد HTTPS/SSL)</td></tr>
+<tr><td><code>~/LinuxDevStackBox/www</code></td><td>بله</td></tr>
+<tr><td>دامپ MySQL</td><td>فقط اگر MySQL روشن باشد و دامپ موفق شود</td></tr>
+<tr><td>پروژه‌های خارج از <code>www</code>، لاگ‌ها، گواهی‌ها</td><td>خیر</td></tr></table>
+<p>هشدار <i>MySQL skipped</i> را بخوانید: ZIP بدون SQL بکاپ دیتابیس نیست. بازیابی فایل‌های هم‌نام را بازنویسی و SQL موجود را اجرا می‌کند؛ این یک rollback کامل نیست، پس اول از وضعیت فعلی یک نسخه نگه دارید. بکاپ‌های مهم را روی فضای ذخیره‌ی دیگری هم کپی کنید.</p></div>
+</section>
+<section class="doc" id="config">
+  <p class="doc-group"><span data-l="en">Using the app</span><span data-l="fa">کار با برنامه</span></p>
+  <h2><span data-l="en">Configuration editor</span><span data-l="fa">ویرایشگر تنظیمات</span></h2>
+  <div class="prose" data-l="en"><p>The <b>Config</b> tabs under <b>Services → Apache / MySQL / PHP</b> share one editor that edits your user configuration, not an installer template.</p>
+<ol><li>Confirm the displayed filename, edit, and press <b>Save</b>. The backend validates a staged copy and backs up the existing file before replacing it; a rejected save shows the error.</li><li>Restart the affected server (Apache for PHP changes used by sites).</li><li>Test the site or database connection and read the logs.</li></ol>
+<p><b>Reload</b> re-reads the file, <b>Revert</b> returns to the last loaded text, and unsaved drafts are kept locally when you leave. <b>Restore a saved backup</b> lists earlier versions (stored in <code>config-backups</code>); the current file is backed up before restoring. There is no “restore factory defaults” button. A file that parses is not proof that routes, credentials or extensions work.</p></div>
+  <div class="prose" data-l="fa"><p>تب‌های <b>Config</b> در <b>Services ← Apache / MySQL / PHP</b> یک ویرایشگر مشترک دارند که تنظیمات کاربر را ویرایش می‌کند، نه قالب نصب‌کننده را.</p>
+<ol><li>نام فایل نمایش‌داده‌شده را بررسی کنید، ویرایش کنید و <b>Save</b> بزنید. برنامه یک نسخه‌ی موقت را اعتبارسنجی می‌کند و پیش از جایگزینی، از فایل موجود بکاپ می‌گیرد؛ ذخیره‌ی ردشده خطا را نشان می‌دهد.</li><li>سرور مربوط را ری‌استارت کنید (برای تغییرات PHP سایت‌ها، Apache).</li><li>سایت یا اتصال دیتابیس را تست و لاگ‌ها را بخوانید.</li></ol>
+<p><b>Reload</b> فایل را دوباره می‌خواند، <b>Revert</b> به آخرین متن بارگذاری‌شده برمی‌گردد و پیش‌نویس‌های ذخیره‌نشده هنگام خروج به‌صورت محلی نگه داشته می‌شوند. <b>Restore a saved backup</b> نسخه‌های قبلی (ذخیره‌شده در <code>config-backups</code>) را فهرست می‌کند و پیش از بازیابی از فایل فعلی بکاپ می‌گیرد. دکمه‌ای برای «بازگشت به پیش‌فرض کارخانه» وجود ندارد. تجزیه شدن فایل، ثابت نمی‌کند که مسیرها، اعتبارنامه‌ها و اکستنشن‌ها درست کار می‌کنند.</p></div>
+</section>
+<section class="doc" id="logs">
+  <p class="doc-group"><span data-l="en">Using the app</span><span data-l="fa">کار با برنامه</span></p>
+  <h2><span data-l="en">Logs</span><span data-l="fa">لاگ‌ها</span></h2>
+  <div class="prose" data-l="en"><p>Open <b>Logs</b> and choose Apache (error, access, crash), MySQL or PHP (global and per-version). Logs are per service, not per project; a line is not automatically about the site you are looking at, so compare timestamps and paths.</p>
+<ul><li><b>Auto-refresh</b> reads new lines every two seconds while changing, slows down when idle, and pauses when the window is hidden. The viewer keeps at most 1,000 lines / 512 KiB.</li><li><b>Clear view</b> only hides old lines; nothing is deleted.</li><li><b>Archive current log</b> writes a verified <code>.log.gz</code> copy and then empties the file. Stop the service first.</li><li><b>Delete log contents</b> empties a file with no backup and needs the exact filename typed.</li><li><b>Archives &amp; rotation</b> sets one policy for all managed logs. It is off by default; defaults are 20 MiB threshold, 14 days and 10 archives per log, and it runs only while the app is open.</li></ul>
+<p>An empty log does not prove a healthy site. Logs live in <code>~/.local/share/linuxdevstackbox/logs</code>; custom log destinations in your own configuration must be opened separately.</p></div>
+  <div class="prose" data-l="fa"><p>به <b>Logs</b> بروید و Apache (error، access، crash)، MySQL یا PHP (سراسری و هر نسخه) را انتخاب کنید. لاگ‌ها برای هر سرویس‌اند نه هر پروژه؛ هر خط لزوماً مربوط به سایتی که می‌بینید نیست، پس زمان و مسیر را مقایسه کنید.</p>
+<ul><li><b>Auto-refresh</b> تا وقتی لاگ تغییر می‌کند هر دو ثانیه خط‌های جدید را می‌خواند، در حالت بیکاری کندتر می‌شود و با پنهان شدن پنجره متوقف می‌شود. نمایشگر حداکثر ۱٬۰۰۰ خط یا ۵۱۲ کیلوبایت نگه می‌دارد.</li><li><b>Clear view</b> فقط خط‌های قدیمی را پنهان می‌کند؛ چیزی حذف نمی‌شود.</li><li><b>Archive current log</b> یک نسخه‌ی تأییدشده‌ی <code>.log.gz</code> می‌سازد و بعد فایل را خالی می‌کند. اول سرویس را متوقف کنید.</li><li><b>Delete log contents</b> فایل را بدون بکاپ خالی می‌کند و تایپ نام دقیق فایل را می‌خواهد.</li><li><b>Archives &amp; rotation</b> یک سیاست برای همه‌ی لاگ‌های مدیریت‌شده تعیین می‌کند. به‌طور پیش‌فرض خاموش است؛ مقادیر پیش‌فرض ۲۰ مگابایت، ۱۴ روز و ۱۰ آرشیو برای هر لاگ است و فقط وقتی برنامه باز است اجرا می‌شود.</li></ul>
+<p>خالی بودن لاگ، سالم بودن سایت را ثابت نمی‌کند. لاگ‌ها در <code>~/.local/share/linuxdevstackbox/logs</code> هستند؛ مقصد‌های سفارشی لاگ در تنظیمات خودتان را جدا باز کنید.</p></div>
+</section>
+<section class="doc" id="terminal">
+  <p class="doc-group"><span data-l="en">Using the app</span><span data-l="fa">کار با برنامه</span></p>
+  <h2><span data-l="en">Terminal</span><span data-l="fa">ترمینال</span></h2>
+  <div class="prose" data-l="en"><p><b>Terminal</b> opens local shell tabs with your account's privileges (it is not a sandbox). Choose your shell (<code>$SHELL</code>, bash, zsh, fish or sh), <b>PHP Interactive</b> (<code>php -a</code>) or the <b>MySQL CLI</b>. Up to ten tabs are allowed; switching screens keeps sessions alive while the app runs.</p>
+<ul><li>Terminals use the <b>global</b> PHP, even if a website is pinned to another version. Run <code>php -v</code> to check, and reopen a tab after changing the default.</li><li>The shell does not <code>cd</code> to a project automatically; change directory yourself.</li><li>The MySQL CLI authenticates on its own: supply credentials as that client requires.</li><li><b>Clear</b> only clears the display; <b>Kill</b> ends the session.</li></ul></div>
+  <div class="prose" data-l="fa"><p><b>Terminal</b> تب‌های شل محلی را با دسترسی‌های حساب شما باز می‌کند (sandbox نیست). شل خود را انتخاب کنید (<code>$SHELL</code>، bash، zsh، fish یا sh)، <b>PHP Interactive</b> (<code>php -a</code>) یا <b>MySQL CLI</b>. تا ده تب مجاز است و با رفتن به صفحه‌های دیگر تا زمانی که برنامه باز است، نشست‌ها زنده می‌مانند.</p>
+<ul><li>ترمینال‌ها از PHP <b>سراسری</b> استفاده می‌کنند، حتی اگر وب‌سایتی به نسخه‌ی دیگری پین شده باشد. با <code>php -v</code> بررسی کنید و بعد از تغییر نسخه‌ی پیش‌فرض، تب را دوباره باز کنید.</li><li>شل به‌طور خودکار به پوشه‌ی پروژه نمی‌رود؛ خودتان <code>cd</code> کنید.</li><li>MySQL CLI جداگانه احراز هویت می‌کند: اعتبارنامه را همان‌طور که آن کلاینت می‌خواهد بدهید.</li><li><b>Clear</b> فقط نمایش را پاک می‌کند؛ <b>Kill</b> نشست را پایان می‌دهد.</li></ul></div>
+</section>
+<section class="doc" id="security">
+  <p class="doc-group"><span data-l="en">Using the app</span><span data-l="fa">کار با برنامه</span></p>
+  <h2><span data-l="en">Security checks</span><span data-l="fa">بررسی امنیتی</span></h2>
+  <div class="prose" data-l="en"><p>Open <b>Security</b> and press <b>Run Scan</b>. The analyzer inspects selected PHP, Apache and MySQL settings (exposed version info, include settings, directory listing, MySQL account conditions) and groups findings as errors, warnings or info. <b>Open Config</b> takes you to the editor; it is not an automatic fix. After a change, restart the service and scan again.</p>
+<p>It is not a vulnerability scanner, a code audit, or proof that the stack is safe to expose to the internet: services bind to <code>127.0.0.1</code> by default and LinuxDevStackBox is a local development tool. If MySQL checks say “not reachable”, that can mean a stopped server or a login problem rather than a pass.</p></div>
+  <div class="prose" data-l="fa"><p>به <b>Security</b> بروید و <b>Run Scan</b> را بزنید. تحلیلگر تنظیمات منتخب PHP، Apache و MySQL را بررسی می‌کند (نمایش نسخه، تنظیمات include، فهرست‌شدن پوشه‌ها، وضعیت حساب‌های MySQL) و یافته‌ها را در سه گروه خطا، هشدار و اطلاعات نشان می‌دهد. <b>Open Config</b> شما را به ویرایشگر می‌برد؛ تعمیر خودکار نیست. بعد از تغییر، سرویس را ری‌استارت و دوباره اسکن کنید.</p>
+<p>این ابزار اسکنر آسیب‌پذیری، ممیزی کد یا تضمین امن بودن برای قرار گرفتن روی اینترنت نیست: سرویس‌ها به‌طور پیش‌فرض روی <code>127.0.0.1</code> گوش می‌دهند و LinuxDevStackBox ابزار توسعه‌ی محلی است. اگر بررسی‌های MySQL «not reachable» گفتند، ممکن است سرور خاموش یا ورود ناموفق باشد، نه این‌که بررسی قبول شده باشد.</p></div>
+</section>
+<section class="doc" id="settings">
+  <p class="doc-group"><span data-l="en">Using the app</span><span data-l="fa">کار با برنامه</span></p>
+  <h2><span data-l="en">Settings</span><span data-l="fa">تنظیمات</span></h2>
+  <div class="prose" data-l="en"><ul><li><b>Appearance &amp; language:</b> light, dark or system theme; English or Hindi UI.</li><li><b>Launch at login</b> creates an XDG autostart entry in <code>~/.config/autostart/linuxdevstackbox.desktop</code>. It is separate from <b>Auto-start Apache / MySQL</b>, which apply when the app opens.</li><li><b>Minimize to tray on close</b> hides the window instead of quitting.</li><li><b>Updates:</b> turn automatic checks on or off; see <a href="#updates">Updates</a>.</li><li><b>Backup &amp; Restore</b> and <b>Import from XAMPP</b> are described in their own sections.</li></ul>
+<p><b>About</b> shows the app version and system information (OS, Apache, MySQL/MariaDB, PHP). Include it when you report a bug, with the failing action and sanitized log lines.</p></div>
+  <div class="prose" data-l="fa"><ul><li><b>ظاهر و زبان:</b> تم روشن، تیره یا سیستمی؛ رابط انگلیسی یا هندی.</li><li><b>Launch at login</b> یک ورودی autostart استاندارد XDG در <code>~/.config/autostart/linuxdevstackbox.desktop</code> می‌سازد. این جدا از <b>Auto-start Apache / MySQL</b> است که هنگام باز شدن برنامه اعمال می‌شود.</li><li><b>Minimize to tray on close</b> به‌جای خروج، پنجره را پنهان می‌کند.</li><li><b>به‌روزرسانی:</b> بررسی خودکار را روشن یا خاموش کنید؛ <a href="#updates">به‌روزرسانی</a> را ببینید.</li><li><b>Backup &amp; Restore</b> و <b>Import from XAMPP</b> در بخش‌های خودشان توضیح داده شده‌اند.</li></ul>
+<p><b>About</b> نسخه‌ی برنامه و اطلاعات سیستم (OS، Apache، MySQL/MariaDB، PHP) را نشان می‌دهد. هنگام گزارش باگ آن را همراه عمل ناموفق و خط‌های لاگِ پاک‌سازی‌شده بفرستید.</p></div>
+</section>
+<section class="doc" id="ports">
+  <p class="doc-group"><span data-l="en">Reference</span><span data-l="fa">مرجع</span></p>
+  <h2><span data-l="en">Ports & networking</span><span data-l="fa">پورت‌ها و شبکه</span></h2>
+  <div class="prose" data-l="en"><table><tr><th>Service</th><th>Default port</th><th>Config</th></tr>
+<tr><td>Apache HTTP</td><td>8080 (80 if allowed)</td><td><code>config/httpd.conf</code></td></tr>
+<tr><td>Apache HTTPS</td><td>8443 (443 if allowed)</td><td><code>config/httpd.conf</code></td></tr>
+<tr><td>MySQL / MariaDB</td><td>3306</td><td><code>config/my.cnf</code></td></tr>
+<tr><td>phpMyAdmin</td><td>through Apache</td><td>—</td></tr></table>
+<p>Linux does not let normal users open ports below 1024, so Apache uses 8080/8443 unless your system allows low ports:</p>
+<pre class="code">sudo sysctl net.ipv4.ip_unprivileged_port_start=80</pre>
+<p>Services bind to <code>127.0.0.1</code> only: they are not reachable from your network, by design. Do not change this without understanding the security consequences.</p>
+<h4>Port conflicts</h4>
+<pre class="code">ss -ltnp | grep -E ':(8080|8443|3306)\b'     # who owns the port
+sudo systemctl disable --now mariadb apache2   # stop the system services (names vary)</pre>
+<p>Change the Apache port in <code>httpd.conf</code> (<code>Listen 8081</code>) or MySQL's in <code>my.cnf</code> (<code>port = 3307</code>), then update clients (phpMyAdmin URLs and application database settings). <code>localhost</code> resolves through <code>/etc/hosts</code>; the app only edits that file when you use project hostnames.</p></div>
+  <div class="prose" data-l="fa"><table><tr><th>سرویس</th><th>پورت پیش‌فرض</th><th>تنظیمات</th></tr>
+<tr><td>Apache HTTP</td><td>۸۰۸۰ (در صورت اجازه ۸۰)</td><td><code>config/httpd.conf</code></td></tr>
+<tr><td>Apache HTTPS</td><td>۸۴۴۳ (در صورت اجازه ۴۴۳)</td><td><code>config/httpd.conf</code></td></tr>
+<tr><td>MySQL / MariaDB</td><td>۳۳۰۶</td><td><code>config/my.cnf</code></td></tr>
+<tr><td>phpMyAdmin</td><td>از طریق Apache</td><td>—</td></tr></table>
+<p>لینوکس به کاربر عادی اجازه‌ی باز کردن پورت زیر ۱۰۲۴ را نمی‌دهد، برای همین Apache از ۸۰۸۰/۸۴۴۳ استفاده می‌کند، مگر اینکه سیستم شما پورت‌های پایین را مجاز کند:</p>
+<pre class="code">sudo sysctl net.ipv4.ip_unprivileged_port_start=80</pre>
+<p>سرویس‌ها فقط روی <code>127.0.0.1</code> گوش می‌دهند: عمداً از شبکه‌ی شما در دسترس نیستند. این را بدون درک پیامدهای امنیتی تغییر ندهید.</p>
+<h4>تداخل پورت</h4>
+<pre class="code">ss -ltnp | grep -E ':(8080|8443|3306)\b'     # چه کسی پورت را دارد
+sudo systemctl disable --now mariadb apache2   # توقف سرویس‌های سیستم (نام‌ها فرق می‌کنند)</pre>
+<p>پورت Apache را در <code>httpd.conf</code> (<code>Listen 8081</code>) یا پورت MySQL را در <code>my.cnf</code> (<code>port = 3307</code>) عوض کنید و بعد کلاینت‌ها (آدرس phpMyAdmin و تنظیمات دیتابیس برنامه‌ها) را به‌روز کنید. <code>localhost</code> از <code>/etc/hosts</code> resolve می‌شود؛ برنامه فقط وقتی از نام میزبان پروژه‌ها استفاده می‌کنید این فایل را ویرایش می‌کند.</p></div>
+</section>
+<section class="doc" id="paths">
+  <p class="doc-group"><span data-l="en">Reference</span><span data-l="fa">مرجع</span></p>
+  <h2><span data-l="en">Files & folders</span><span data-l="fa">فایل‌ها و پوشه‌ها</span></h2>
+  <div class="prose" data-l="en"><table><tr><th>What</th><th>Where</th></tr>
+<tr><td>Projects (default site)</td><td><code>~/LinuxDevStackBox/www</code></td></tr>
+<tr><td>App data root</td><td><code>~/.local/share/linuxdevstackbox</code> (honours <code>XDG_DATA_HOME</code>)</td></tr>
+<tr><td>Configuration</td><td><code>…/config</code> (<code>httpd.conf</code>, <code>my.cnf</code>, <code>php.ini</code>, <code>vhosts.json</code>)</td></tr>
+<tr><td>Config backups</td><td><code>…/config-backups</code></td></tr>
+<tr><td>Logs and archives</td><td><code>…/logs</code></td></tr>
+<tr><td>Databases</td><td><code>…/mysql-data</code></td></tr>
+<tr><td>Full backups</td><td><code>…/backups/full</code></td></tr>
+<tr><td>PHP runtime links</td><td><code>…/php</code></td></tr>
+<tr><td>phpMyAdmin (user copy)</td><td><code>…/phpmyadmin-app</code></td></tr>
+<tr><td>Installed resources</td><td><code>/usr/lib/LinuxDevStackBox</code> (packages)</td></tr>
+<tr><td>Autostart entry</td><td><code>~/.config/autostart/linuxdevstackbox.desktop</code></td></tr></table>
+<p>Environment overrides: <code>LINUXDEVSTACKBOX_HOME</code> (install resources) and <code>LINUXDEVSTACKBOX_WWW_DIR</code> (web root).</p></div>
+  <div class="prose" data-l="fa"><table><tr><th>چه چیزی</th><th>کجا</th></tr>
+<tr><td>پروژه‌ها (سایت پیش‌فرض)</td><td><code>~/LinuxDevStackBox/www</code></td></tr>
+<tr><td>ریشه‌ی داده‌ی برنامه</td><td><code>~/.local/share/linuxdevstackbox</code> (به <code>XDG_DATA_HOME</code> احترام می‌گذارد)</td></tr>
+<tr><td>تنظیمات</td><td><code>…/config</code> (<code>httpd.conf</code>، <code>my.cnf</code>، <code>php.ini</code>، <code>vhosts.json</code>)</td></tr>
+<tr><td>بکاپ تنظیمات</td><td><code>…/config-backups</code></td></tr>
+<tr><td>لاگ‌ها و آرشیوها</td><td><code>…/logs</code></td></tr>
+<tr><td>دیتابیس‌ها</td><td><code>…/mysql-data</code></td></tr>
+<tr><td>بکاپ‌های کامل</td><td><code>…/backups/full</code></td></tr>
+<tr><td>لینک‌های runtime پی‌اچ‌پی</td><td><code>…/php</code></td></tr>
+<tr><td>phpMyAdmin (نسخه‌ی کاربر)</td><td><code>…/phpmyadmin-app</code></td></tr>
+<tr><td>منابع نصب‌شده</td><td><code>/usr/lib/LinuxDevStackBox</code> (بسته‌ها)</td></tr>
+<tr><td>ورودی autostart</td><td><code>~/.config/autostart/linuxdevstackbox.desktop</code></td></tr></table>
+<p>متغیرهای محیطی: <code>LINUXDEVSTACKBOX_HOME</code> (منابع نصب) و <code>LINUXDEVSTACKBOX_WWW_DIR</code> (ریشه‌ی وب).</p></div>
+</section>
+<section class="doc" id="troubleshooting">
+  <p class="doc-group"><span data-l="en">Reference</span><span data-l="fa">مرجع</span></p>
+  <h2><span data-l="en">Troubleshooting</span><span data-l="fa">عیب‌یابی</span></h2>
+  <div class="prose" data-l="en"><p>Note the exact action, error and time before changing anything. Process status, website response, certificate trust and database login are separate results.</p>
+<h4>A service does not start</h4>
+<p>Open its <b>Logs</b> tab. Check the port (see <a href="#ports">Ports</a>); a system <code>apache2</code>/<code>mariadb</code> on 3306 is the usual culprit. For a configuration error use the <a href="#config">editor's saved history</a>. For a missing binary, install the distribution package (<code>apache2</code>/<code>httpd</code>, <code>mariadb-server</code>/<code>mariadb</code>).</p>
+<h4>MySQL cannot read its data</h4>
+<p>Keep the error log and the data directory. Check the port, permissions and disk space. Do not delete data or lock files because an old guide says so, and do not point MariaDB at a data directory from another product.</p>
+<h4>A project returns 404 or 500</h4>
+<p>Confirm hostname, document root (Laravel: <code>public/</code>), dependencies, PHP version and database credentials, then compare a fresh request with the Apache and PHP logs. Trusted HTTPS can still return an application error.</p>
+<h4>PHP “not found” or wrong version</h4>
+<p>Install the CGI SAPI (<code>php-cgi</code>) for the version you need; <code>php-fpm</code> alone is not enough. Then refresh <b>Services → PHP → Versions</b>.</p>
+<h4>phpMyAdmin blank or “no data received”</h4>
+<p>Update to the latest release (older builds shipped phpMyAdmin with root-only permissions). For big imports use <b>Databases → Import &amp; Export</b>.</p>
+<h4>Blank or crashing window</h4>
+<pre class="code">WEBKIT_DISABLE_DMABUF_RENDERER=1 WEBKIT_DISABLE_COMPOSITING_MODE=1 ./LinuxDevStackBox_*.AppImage</pre>
+<p>Native packages and the AppImage set these automatically; on some Wayland systems the AppImage also needs the host's <code>libwayland-client</code>, which it loads by itself. Include your distro, desktop environment and the terminal output when reporting.</p>
+<h4>Privileged actions fail</h4>
+<p>Editing <code>/etc/hosts</code>, trusting the CA and installing updates use <code>pkexec</code>. Make sure a polkit agent is running in your session.</p>
+<p>Report problems at <a href="https://github.com/mamsm-dev/LinuxDevStackBox/issues" target="_blank" rel="noopener">GitHub Issues</a> with the app version, distro, steps and sanitized logs. Never post passwords or CA private keys.</p></div>
+  <div class="prose" data-l="fa"><p>پیش از تغییر هر چیز، عمل دقیق، خطا و زمان را یادداشت کنید. وضعیت فرایند، پاسخ سایت، اعتماد به گواهی و ورود به دیتابیس چهار نتیجه‌ی جدا هستند.</p>
+<h4>سرویس روشن نمی‌شود</h4>
+<p>تب <b>Logs</b> آن را باز کنید. پورت را بررسی کنید (<a href="#ports">پورت‌ها</a>)؛ معمولاً <code>apache2</code> یا <code>mariadb</code> سیستم روی ۳۳۰۶ مقصر است. برای خطای تنظیمات از <a href="#config">تاریخچه‌ی ویرایشگر</a> استفاده کنید. اگر فایل اجرایی نیست، بسته‌ی توزیع را نصب کنید (<code>apache2</code>/<code>httpd</code> و <code>mariadb-server</code>/<code>mariadb</code>).</p>
+<h4>MySQL داده‌هایش را نمی‌خواند</h4>
+<p>لاگ خطا و پوشه‌ی داده را نگه دارید. پورت، دسترسی‌ها و فضای دیسک را بررسی کنید. فقط چون یک راهنمای قدیمی می‌گوید داده یا فایل‌های قفل را حذف نکنید و MariaDB را به پوشه‌ی داده‌ی محصول دیگری وصل نکنید.</p>
+<h4>پروژه 404 یا 500 می‌دهد</h4>
+<p>نام میزبان، document root (در Laravel پوشه‌ی <code>public/</code>)، وابستگی‌ها، نسخه‌ی PHP و اعتبارنامه‌ی دیتابیس را تأیید کنید، بعد یک درخواست تازه را با لاگ‌های Apache و PHP مقایسه کنید. HTTPS معتبر هم می‌تواند خطای برنامه بدهد.</p>
+<h4>PHP پیدا نمی‌شود یا نسخه‌اش اشتباه است</h4>
+<p>SAPI از نوع CGI (<code>php-cgi</code>) را برای نسخه‌ی موردنظر نصب کنید؛ فقط <code>php-fpm</code> کافی نیست. بعد <b>Services ← PHP ← Versions</b> را تازه کنید.</p>
+<h4>phpMyAdmin سفید است یا «no data received»</h4>
+<p>به آخرین ریلیز به‌روز کنید (نسخه‌های قدیمی phpMyAdmin را با دسترسی فقط-root نصب می‌کردند). برای ایمپورت‌های بزرگ از <b>Databases ← Import &amp; Export</b> استفاده کنید.</p>
+<h4>پنجره خالی است یا کرش می‌کند</h4>
+<pre class="code">WEBKIT_DISABLE_DMABUF_RENDERER=1 WEBKIT_DISABLE_COMPOSITING_MODE=1 ./LinuxDevStackBox_*.AppImage</pre>
+<p>بسته‌های بومی و AppImage این‌ها را خودکار تنظیم می‌کنند؛ روی بعضی سیستم‌های Wayland، AppImage به <code>libwayland-client</code> خود سیستم هم نیاز دارد که خودش آن را بارگذاری می‌کند. هنگام گزارش، توزیع، محیط دسکتاپ و خروجی ترمینال را بنویسید.</p>
+<h4>عملیات نیازمند دسترسی بالا شکست می‌خورد</h4>
+<p>ویرایش <code>/etc/hosts</code>، معتبر کردن CA و نصب به‌روزرسانی از <code>pkexec</code> استفاده می‌کنند. مطمئن شوید یک agent از polkit در نشست شما اجراست.</p>
+<p>مشکلات را در <a href="https://github.com/mamsm-dev/LinuxDevStackBox/issues" target="_blank" rel="noopener">GitHub Issues</a> با نسخه‌ی برنامه، توزیع، مراحل و لاگ‌های پاک‌سازی‌شده گزارش کنید. هرگز رمز یا کلید خصوصی CA را منتشر نکنید.</p></div>
+</section>
+<section class="doc" id="faq">
+  <p class="doc-group"><span data-l="en">Reference</span><span data-l="fa">مرجع</span></p>
+  <h2><span data-l="en">FAQ</span><span data-l="fa">پرسش‌های پرتکرار</span></h2>
+  <div class="prose" data-l="en"><details><summary>Is LinuxDevStackBox free?</summary><p>Yes. It is MIT-licensed open source and there is no paid tier.</p></details>
+<details><summary>Does it collect telemetry?</summary><p>No. The only network request is the update check against the public GitHub API.</p></details>
+<details><summary>Must projects live in <code>www</code>?</summary><p>No. Connect any readable folder in Projects. Open connected sites by their <code>.test</code> hostname; <i>Open localhost</i> opens only the default site.</p></details>
+<details><summary>Can each project use a different PHP version?</summary><p>Yes, for any installed version. It affects website requests; the terminal still uses the global PHP.</p></details>
+<details><summary>Does it conflict with my distribution's Apache/MariaDB?</summary><p>It runs its own instances and never touches the system ones, but two servers cannot share a port. Stop or disable the system services if they use the same ports.</p></details>
+<details><summary>Why Apache on 8080?</summary><p>Linux blocks ports below 1024 for normal users. See <a href="#ports">Ports &amp; networking</a> to allow port 80.</p></details>
+<details><summary>How do I report a bug or a security issue?</summary><p>Bugs: <a href="https://github.com/mamsm-dev/LinuxDevStackBox/issues" target="_blank" rel="noopener">GitHub Issues</a>. For vulnerabilities, follow the repository's <a href="https://github.com/mamsm-dev/LinuxDevStackBox/blob/main/SECURITY.md" target="_blank" rel="noopener">security policy</a> instead of posting details publicly.</p></details>
+<details><summary>How does it relate to DevStackBox?</summary><p>It is a Linux port of <a href="https://github.com/DevStackBox/DevStackBox" target="_blank" rel="noopener">DevStackBox</a> by Nomad Programmer. These docs are adapted for Linux from the original documentation.</p></details></div>
+  <div class="prose" data-l="fa"><details><summary>آیا LinuxDevStackBox رایگان است؟</summary><p>بله. متن‌باز با مجوز MIT است و نسخه‌ی پولی ندارد.</p></details>
+<details><summary>آیا داده‌ای جمع می‌کند؟</summary><p>نه. تنها درخواست شبکه، بررسی به‌روزرسانی از API عمومی گیت‌هاب است.</p></details>
+<details><summary>آیا پروژه‌ها باید در <code>www</code> باشند؟</summary><p>نه. هر پوشه‌ی قابل‌خواندن را در Projects وصل کنید. سایت‌های وصل‌شده را با نام میزبان <code>.test</code> باز کنید؛ <i>Open localhost</i> فقط سایت پیش‌فرض را باز می‌کند.</p></details>
+<details><summary>آیا هر پروژه می‌تواند نسخه‌ی PHP جدا داشته باشد؟</summary><p>بله، برای هر نسخه‌ی نصب‌شده. روی درخواست‌های وب‌سایت اثر می‌گذارد؛ ترمینال همچنان از PHP سراسری استفاده می‌کند.</p></details>
+<details><summary>آیا با Apache/MariaDB خود توزیع تداخل دارد؟</summary><p>نمونه‌های مخصوص خودش را اجرا می‌کند و به نمونه‌های سیستم دست نمی‌زند، ولی دو سرور نمی‌توانند یک پورت را داشته باشند. اگر پورت‌ها یکی است سرویس‌های سیستم را متوقف یا غیرفعال کنید.</p></details>
+<details><summary>چرا Apache روی ۸۰۸۰ است؟</summary><p>لینوکس پورت زیر ۱۰۲۴ را برای کاربر عادی می‌بندد. برای مجاز کردن پورت ۸۰ <a href="#ports">پورت‌ها و شبکه</a> را ببینید.</p></details>
+<details><summary>باگ یا مشکل امنیتی را چطور گزارش کنم؟</summary><p>باگ‌ها: <a href="https://github.com/mamsm-dev/LinuxDevStackBox/issues" target="_blank" rel="noopener">GitHub Issues</a>. برای آسیب‌پذیری‌ها به‌جای انتشار عمومی جزئیات، از <a href="https://github.com/mamsm-dev/LinuxDevStackBox/blob/main/SECURITY.md" target="_blank" rel="noopener">سیاست امنیتی</a> مخزن پیروی کنید.</p></details>
+<details><summary>ارتباطش با DevStackBox چیست؟</summary><p>نسخه‌ی لینوکسی <a href="https://github.com/DevStackBox/DevStackBox" target="_blank" rel="noopener">DevStackBox</a> ساخته‌ی Nomad Programmer است. این مستندات از روی مستندات اصلی برای لینوکس بازنویسی شده‌اند.</p></details></div>
+</section>
+<section class="doc" id="uninstall">
+  <p class="doc-group"><span data-l="en">Reference</span><span data-l="fa">مرجع</span></p>
+  <h2><span data-l="en">Uninstall</span><span data-l="fa">حذف نصب</span></h2>
+  <div class="prose" data-l="en"><p>Stop the services first (<b>Stop All</b>), then remove the package:</p>
+<pre class="code">sudo apt remove linuxdevstackbox      # Debian/Ubuntu
+sudo dnf remove LinuxDevStackBox      # Fedora
+sudo pacman -R linuxdevstackbox       # Arch
+rm LinuxDevStackBox_*.AppImage        # AppImage</pre>
+<p>Your data stays behind on purpose. To remove it as well, first make sure you no longer need the databases, then delete <code>~/.local/share/linuxdevstackbox</code> and, if you want, <code>~/LinuxDevStackBox</code> and <code>~/.config/autostart/linuxdevstackbox.desktop</code>. If you trusted the local CA, remove <code>linuxdevstackbox-ca.crt</code> from <code>/usr/local/share/ca-certificates</code> (Debian/Ubuntu) or the corresponding anchors folder and run <code>update-ca-certificates</code> / <code>update-ca-trust</code>. Remove project hostnames you added from <code>/etc/hosts</code>.</p></div>
+  <div class="prose" data-l="fa"><p>اول سرویس‌ها را متوقف کنید (<b>Stop All</b>) و بعد بسته را حذف کنید:</p>
+<pre class="code">sudo apt remove linuxdevstackbox      # Debian/Ubuntu
+sudo dnf remove LinuxDevStackBox      # Fedora
+sudo pacman -R linuxdevstackbox       # Arch
+rm LinuxDevStackBox_*.AppImage        # AppImage</pre>
+<p>داده‌های شما عمداً باقی می‌مانند. برای حذف آن‌ها هم، اول مطمئن شوید دیتابیس‌ها را دیگر لازم ندارید، سپس <code>~/.local/share/linuxdevstackbox</code> و در صورت تمایل <code>~/LinuxDevStackBox</code> و <code>~/.config/autostart/linuxdevstackbox.desktop</code> را پاک کنید. اگر CA محلی را معتبر کرده‌اید، فایل <code>linuxdevstackbox-ca.crt</code> را از <code>/usr/local/share/ca-certificates</code> (Debian/Ubuntu) یا پوشه‌ی anchors متناظر حذف و <code>update-ca-certificates</code> / <code>update-ca-trust</code> را اجرا کنید. نام‌های میزبان پروژه‌هایی را که اضافه کرده‌اید از <code>/etc/hosts</code> بردارید.</p></div>
+</section>
+    <p class="muted small docs-end"><span data-i18n="docs.help">Missing something or found a mistake?</span> <a href="https://github.com/mamsm-dev/LinuxDevStackBox/issues" target="_blank" rel="noopener" data-i18n="docs.issue">Open an issue</a></p>
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="28" height="28"><span>LinuxDevStackBox</span></a>
+      <p class="muted small" data-i18n="foot.tag">A free, local PHP development environment for Linux.</p>
+      <p class="muted small" id="foot-ver"></p>
+    </div>
+    <div class="foot-col"><h5 data-i18n="foot.product">Product</h5>
+      <a href="index.html#features" data-i18n="nav.features">Features</a>
+      <a href="index.html#install" data-i18n="nav.install">Install</a>
+      <a href="index.html#download" data-i18n="nav.download">Download</a>
+      <a href="docs.html" data-i18n="nav.docs">Docs</a></div>
+    <div class="foot-col"><h5 data-i18n="foot.project">Project</h5>
+      <a href="https://github.com/mamsm-dev/LinuxDevStackBox" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/mamsm-dev/LinuxDevStackBox/releases" target="_blank" rel="noopener" data-i18n="foot.releases">Releases</a>
+      <a href="https://github.com/mamsm-dev/LinuxDevStackBox/issues" target="_blank" rel="noopener">Issues</a>
+      <a href="https://github.com/mamsm-dev/LinuxDevStackBox/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="foot.license">MIT License</a></div>
+    <div class="foot-col"><h5 data-i18n="foot.thanks">Credits</h5>
+      <a href="https://github.com/DevStackBox/DevStackBox" target="_blank" rel="noopener">DevStackBox</a>
+      <a href="https://www.nomadprogrammer.in/" target="_blank" rel="noopener">Nomad Programmer</a>
+      <a href="https://github.com/mamsm-dev" target="_blank" rel="noopener">mamsm-dev</a></div>
+  </div>
+  <div class="wrap foot-bottom"><p class="muted small" data-i18n="foot.credit">A Linux port of DevStackBox. © 2026 DevStackBox and mamsm-dev.</p></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

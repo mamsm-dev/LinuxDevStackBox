@@ -5,6 +5,26 @@
 
   /* ---------- i18n ---------- */
   const fa = {
+    "nav.docs": "مستندات", "hero.docs": "مطالعه‌ی مستندات",
+    "hero.p1": "Apache + MySQL + PHP با یک کلیک", "hero.p2": "HTTPS محلی و دامنه‌های .test", "hero.p3": "AppImage، deb، rpm، Arch",
+    "s1": "فرمت بسته", "s2": "نسخه PHP شناسایی‌شده", "s3": "ردیابی، هرگز", "s4": "رایگان و متن‌باز",
+    "f.eyebrow": "امکانات", "h.eyebrow": "نحوه کار", "i.eyebrow": "نصب", "dc.eyebrow": "مستندات", "d.eyebrow": "دانلود", "q.eyebrow": "پرسش‌ها",
+    "h.title": "از دانلود تا localhost در سه قدم",
+    "h1.t": "نصب", "h1.d": "بسته‌ی توزیع خود را نصب کنید. Apache، MariaDB و PHP به‌عنوان وابستگی همراه می‌آیند.",
+    "h2.t": "روشن کردن سرویس‌ها", "h2.d": "برنامه را باز کنید و Start All را بزنید. phpMyAdmin و سایت پیش‌فرض روی localhost آماده‌اند.",
+    "h3.t": "ساختن", "h3.d": "کدتان را در <code>~/LinuxDevStackBox/www</code> بگذارید یا هر پوشه‌ای را به‌عنوان سایت <code>.test</code> وصل کنید.",
+    "dc.title": "راهنمای کامل", "dc.sub": "راهنمای هر صفحه‌ی برنامه، بازنویسی‌شده برای لینوکس از مستندات اصلی DevStackBox.", "dc.all": "باز کردن مستندات کامل",
+    "d1.t": "نصب", "d1.d": "بسته برای همه‌ی توزیع‌های اصلی و AppImage.",
+    "d2.t": "پروژه‌ها و ویرچوال‌هاست", "d2.d": "هر پوشه را وصل کنید، نسخه‌ی PHP را انتخاب کنید، از دامنه‌ی .test استفاده کنید.",
+    "d3.t": "HTTPS محلی", "d3.d": "یک CA محلی معتبر برای localhost و پروژه‌هایتان.",
+    "d4.t": "پایگاه داده و بکاپ", "d4.d": "کاربران، ایمپورت/اکسپورت و بکاپ کامل ZIP.",
+    "d5.t": "عیب‌یابی", "d5.d": "پورت‌ها، سرویس‌ها، پنجره‌ی خالی و دسترسی‌ها.",
+    "d6.t": "فایل‌ها و پوشه‌ها", "d6.d": "پروژه‌ها، تنظیمات، لاگ‌ها و داده‌هایتان کجاست.",
+    "cta.title": "آماده‌ی ساختن؟", "cta.sub": "LinuxDevStackBox را نصب کنید و در چند دقیقه یک استک PHP کارا داشته باشید.",
+    "foot.tag": "محیط توسعه‌ی محلی PHP برای لینوکس، رایگان.", "foot.product": "محصول", "foot.project": "پروژه", "foot.thanks": "سپاس", "foot.releases": "ریلیزها",
+    "docs.title": "مستندات", "docs.lead": "همه‌چیز درباره‌ی نصب و استفاده از LinuxDevStackBox. بازنویسی‌شده برای لینوکس از <a href=\"https://www.devstackbox.com/docs\" target=\"_blank\" rel=\"noopener\">مستندات اصلی DevStackBox</a>.",
+    "docs.search": "جستجو در مستندات…", "docs.contents": "فهرست", "docs.none": "هیچ بخشی با جستجوی شما مطابقت ندارد.",
+    "docs.help": "چیزی کم است یا اشتباهی دیدید؟", "docs.issue": "یک Issue باز کنید",
     "nav.features": "امکانات", "nav.install": "نصب", "nav.download": "دانلود", "nav.faq": "پرسش‌ها",
     "hero.pill": "رایگان · متن‌باز · MIT",
     "hero.title": "محیط PHP محلی شما، <em>ساخته‌شده برای لینوکس</em>",
@@ -44,6 +64,7 @@
   };
   const en = {};
   document.querySelectorAll("[data-i18n]").forEach(el => { en[el.dataset.i18n] = el.innerHTML; });
+  const enPh = {}; document.querySelectorAll("[data-i18n-ph]").forEach(el => { enPh[el.dataset.i18nPh] = el.placeholder; });
   Object.assign(en, { "copied": "Copied", "d.get": "Download", "d.any": "Any distribution" });
 
   let lang = "en";
@@ -54,9 +75,11 @@
     root.lang = lang; root.dir = lang === "fa" ? "rtl" : "ltr";
     document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = t(el.dataset.i18n); });
     document.getElementById("lang").textContent = lang === "fa" ? "English" : "فارسی";
-    document.title = lang === "fa"
-      ? "LinuxDevStackBox - محیط توسعه محلی PHP برای لینوکس"
-      : "LinuxDevStackBox - Local PHP development environment for Linux";
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = lang === "fa" ? fa[el.dataset.i18nPh] : enPh[el.dataset.i18nPh]; });
+    const docsPage = document.body.classList.contains("docs-page");
+    document.title = docsPage
+      ? (lang === "fa" ? "مستندات - LinuxDevStackBox" : "Documentation - LinuxDevStackBox")
+      : (lang === "fa" ? "LinuxDevStackBox - محیط توسعه محلی PHP برای لینوکس" : "LinuxDevStackBox - Local PHP development environment for Linux");
     try { localStorage.setItem("lang", lang); } catch {}
     renderDownloads();
   }
@@ -77,7 +100,10 @@
   document.addEventListener("click", e => {
     const btn = e.target.closest(".copy");
     if (!btn) return;
-    const text = btn.parentElement.querySelector("code").innerText.replace(/\s+#.*$/gm, "").trim();
+    const holder = btn.parentElement;
+    const src = holder.querySelector("code") || holder.cloneNode(true);
+    if (!holder.querySelector("code")) src.querySelectorAll(".copy").forEach(b => b.remove());
+    const text = (src.innerText ?? src.textContent).replace(/\s+#.*$/gm, "").trim();
     navigator.clipboard?.writeText(text).then(() => {
       const old = btn.textContent; btn.textContent = t("copied");
       setTimeout(() => { btn.textContent = old; }, 1400);
@@ -97,9 +123,9 @@
   function renderDownloads() {
     const grid = document.getElementById("dl-grid");
     if (!release) return;
-    document.getElementById("rel-name").textContent = release.tag_name;
-    document.getElementById("hero-ver").textContent = release.tag_name;
-    document.getElementById("foot-ver").textContent = release.tag_name;
+    const put = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+    put("rel-name", release.tag_name); put("hero-ver", release.tag_name); put("foot-ver", release.tag_name);
+    if (!grid) return;
     grid.innerHTML = "";
     for (const k of KINDS) {
       const asset = release.assets.find(a => k.match.test(a.name));
@@ -121,9 +147,9 @@
     .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
     .then(r => { release = r; renderDownloads(); })
     .catch(() => {
-      document.getElementById("rel-name").textContent = "-";
-      document.getElementById("dl-grid").innerHTML =
-        `<p class="muted center" style="grid-column:1/-1"><a href="${RELEASES}/latest">${RELEASES}/latest</a></p>`;
+      const r = document.getElementById("rel-name"), g = document.getElementById("dl-grid");
+      if (r) r.textContent = "-";
+      if (g) g.innerHTML = `<p class="muted center" style="grid-column:1/-1"><a href="${RELEASES}/latest">${RELEASES}/latest</a></p>`;
     });
 
   /* ---------- start ---------- */
@@ -142,4 +168,95 @@
   document.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
   window.matchMedia('(min-width:901px)').addEventListener('change',function(){set(false)});
+})();
+
+/* ---------- theme, reveal, docs ---------- */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+
+  // theme toggle (dark/light), remembered per browser
+  var tb = document.getElementById("theme");
+  function isLight() {
+    var t = root.dataset.theme;
+    if (t) return t === "light";
+    return window.matchMedia("(prefers-color-scheme: light)").matches;
+  }
+  if (tb) tb.addEventListener("click", function () {
+    var next = isLight() ? "dark" : "light";
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  // reveal on scroll
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    items.forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 70 + "ms"; io.observe(el); });
+  } else { items.forEach(function (el) { el.classList.add("in"); }); }
+
+  // feature card glow follows the pointer
+  document.querySelectorAll(".feat").forEach(function (el) {
+    el.addEventListener("pointermove", function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    });
+  });
+
+  // docs page
+  var side = document.getElementById("side");
+  if (!side) return;
+  var links = [].slice.call(side.querySelectorAll("#side-nav a"));
+  var secs = [].slice.call(document.querySelectorAll(".doc"));
+  var toggle = document.getElementById("side-toggle");
+  var q = document.getElementById("q");
+  var none = document.getElementById("none");
+
+  document.querySelectorAll("pre.code").forEach(function (pre) {
+    var b = document.createElement("button");
+    b.className = "copy"; b.type = "button"; b.textContent = "Copy"; b.setAttribute("data-i18n", "copy");
+    b.textContent = document.documentElement.lang === "fa" ? "کپی" : "Copy";
+    pre.appendChild(b);
+  });
+
+  function setOpen(o) { side.classList.toggle("open", o); if (toggle) toggle.setAttribute("aria-expanded", o); }
+  if (toggle) toggle.addEventListener("click", function () { setOpen(!side.classList.contains("open")); });
+  links.forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+
+  // scroll spy
+  function mark(id) { links.forEach(function (a) { a.classList.toggle("on", a.dataset.id === id); }); }
+  if ("IntersectionObserver" in window) {
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
+    }, { rootMargin: "-90px 0px -65% 0px" });
+    secs.forEach(function (s) { spy.observe(s); });
+  }
+  if (location.hash) mark(location.hash.slice(1));
+
+  // search: filters sidebar links and sections in the current language
+  function filter() {
+    var term = (q.value || "").trim().toLowerCase();
+    var lang = root.lang === "fa" ? "fa" : "en";
+    var shown = 0;
+    secs.forEach(function (s) {
+      var text = (s.querySelector("h2 [data-l=" + lang + "]").textContent + " " + s.querySelector(".prose[data-l=" + lang + "]").textContent).toLowerCase();
+      var ok = !term || text.indexOf(term) !== -1;
+      s.classList.toggle("hide", !ok);
+      var a = side.querySelector('a[data-id="' + s.id + '"]');
+      if (a) a.classList.toggle("hide", !ok);
+      if (ok) shown++;
+    });
+    side.querySelectorAll(".side-group").forEach(function (g) {
+      g.style.display = g.querySelector("a:not(.hide)") ? "" : "none";
+    });
+    none.style.display = shown ? "none" : "block";
+  }
+  if (q) q.addEventListener("input", filter);
+  document.getElementById("lang").addEventListener("click", function () { setTimeout(function () {
+    document.querySelectorAll("pre.code .copy").forEach(function (b) { b.textContent = root.lang === "fa" ? "کپی" : "Copy"; });
+    filter();
+  }, 0); });
 })();

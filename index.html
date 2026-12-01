@@ -5,30 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LinuxDevStackBox - Local PHP development environment for Linux</title>
   <meta name="description" content="Apache, MariaDB/MySQL, phpMyAdmin and PHP in one desktop app for Linux. AppImage, deb, rpm and Arch packages.">
-  <meta property="og:title" content="LinuxDevStackBox">
-  <meta property="og:description" content="A free XAMPP alternative for Linux: Apache, MariaDB/MySQL, phpMyAdmin and PHP in one app.">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:title" content="LinuxDevStackBox - Local PHP development environment for Linux">
+  <meta property="og:description" content="Apache, MariaDB/MySQL, phpMyAdmin and PHP in one desktop app for Linux. AppImage, deb, rpm and Arch packages.">
   <meta property="og:image" content="assets/icon.png">
   <link rel="icon" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;var l=localStorage.getItem("lang");if(l==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl"}}catch(e){}</script>
 </head>
 <body>
-
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/><path d="m14 4-4 16"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M9.9 4.2A10 10 0 0 1 12 4c7 0 10 8 10 8a13 13 0 0 1-1.7 2.7"/><path d="M6.6 6.6A13 13 0 0 0 2 12s3 8 10 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="m2 2 20 20"/><path d="M14.1 14.1a3 3 0 0 1-4.2-4.2"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol><symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol></defs></svg>
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="32" height="32"><span>LinuxDevStackBox</span></a>
     <nav class="links" id="nav-links">
       <a href="#features" data-i18n="nav.features">Features</a>
       <a href="#install" data-i18n="nav.install">Install</a>
+      <a href="docs.html" data-i18n="nav.docs">Docs</a>
       <a href="#download" data-i18n="nav.download">Download</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
     </nav>
     <div class="nav-actions">
+      <button class="icon-btn" id="theme" type="button" aria-label="Theme" title="Theme"><svg class="i sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
       <button class="btn ghost sm" id="lang" type="button" aria-label="Language">فارسی</button>
-      <a class="btn ghost sm" href="https://github.com/mamsm-dev/LinuxDevStackBox" target="_blank" rel="noopener">GitHub</a>
-      <button class="btn ghost sm menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span class="bars"></span></button>
+      <a class="btn ghost sm gh" href="https://github.com/mamsm-dev/LinuxDevStackBox" target="_blank" rel="noopener"><svg class="i " aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span class="bars"></span></button>
     </div>
   </div>
 </header>
@@ -37,30 +41,37 @@
   <section class="hero">
     <div class="wrap hero-in">
       <div class="hero-text">
-        <span class="pill" data-i18n="hero.pill">Free · Open source · MIT</span>
+        <span class="pill"><i class="dot"></i><span data-i18n="hero.pill">Free · Open source · MIT</span></span>
         <h1 data-i18n="hero.title">Your local PHP stack, <em>made for Linux</em></h1>
         <p class="lead" data-i18n="hero.lead">Apache, MariaDB/MySQL, phpMyAdmin and PHP in one desktop app. Start your services with a click, manage projects and virtual hosts, and forget about editing config files.</p>
         <div class="cta">
-          <a class="btn primary lg" href="#download" id="hero-dl"><span data-i18n="hero.download">Download</span> <small id="hero-ver"></small></a>
-          <a class="btn ghost lg" href="#install" data-i18n="hero.how">How to install</a>
+          <a class="btn primary lg" href="#download" id="hero-dl"><svg class="i " aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="hero.download">Download</span> <small id="hero-ver"></small></a>
+          <a class="btn ghost lg" href="docs.html"><svg class="i " aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="hero.docs">Read the docs</span></a>
         </div>
-        <p class="muted small" data-i18n="hero.note">AppImage · .deb · .rpm · Arch package · x86_64</p>
+        <ul class="hero-points">
+          <li><svg class="i " aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.p1">One-click Apache + MySQL + PHP</span></li>
+          <li><svg class="i " aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.p2">Local HTTPS and .test domains</span></li>
+          <li><svg class="i " aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.p3">AppImage, deb, rpm, Arch</span></li>
+        </ul>
       </div>
 
-      <div class="mock" aria-hidden="true">
-        <div class="mock-bar"><i></i><i></i><i></i><span>LinuxDevStackBox</span></div>
-        <div class="mock-body">
-          <aside>
-            <b class="on">Dashboard</b><b>Services</b><b>Projects</b><b>Databases</b><b>Logs</b><b>Terminal</b><b>Settings</b>
-          </aside>
-          <div class="mock-main">
-            <div class="mock-head"><strong>Dashboard</strong><span class="tag ok">2/2 services active</span><span class="tag">PHP 8.5</span></div>
-            <div class="cards">
-              <div class="card-s"><h4>Apache <span class="tag ok">Running</span></h4><p>Port <code>8080</code></p><p>Version <code>2.4.69</code></p></div>
-              <div class="card-s"><h4>MySQL <span class="tag ok">Running</span></h4><p>Port <code>3306</code></p><p>Version <code>MariaDB 13</code></p></div>
-              <div class="card-s"><h4>PHP <span class="tag blue">Ready 8.5</span></h4><p>Version <code>8.5.12</code></p><p>CGI <code>php-cgi</code></p></div>
+      <div class="mock-wrap" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="mock">
+          <div class="mock-bar"><i></i><i></i><i></i><span>LinuxDevStackBox</span></div>
+          <div class="mock-body">
+            <aside>
+              <b class="on"><svg class="i " aria-hidden="true"><use href="#i-layout"/></svg>Dashboard</b><b><svg class="i " aria-hidden="true"><use href="#i-server"/></svg>Services</b><b><svg class="i " aria-hidden="true"><use href="#i-folder"/></svg>Projects</b><b><svg class="i " aria-hidden="true"><use href="#i-db"/></svg>Databases</b><b><svg class="i " aria-hidden="true"><use href="#i-file"/></svg>Logs</b><b><svg class="i " aria-hidden="true"><use href="#i-terminal"/></svg>Terminal</b><b><svg class="i " aria-hidden="true"><use href="#i-shield"/></svg>Security</b><b><svg class="i " aria-hidden="true"><use href="#i-gear"/></svg>Settings</b>
+            </aside>
+            <div class="mock-main">
+              <div class="mock-head"><strong>Dashboard</strong><span class="tag ok">2/2 services active</span><span class="tag">PHP 8.5</span></div>
+              <div class="cards">
+                <div class="card-s"><h4>Apache <span class="tag ok">Running</span></h4><p>Port <code>8080</code></p><p>Version <code>2.4.69</code></p></div>
+                <div class="card-s"><h4>MySQL <span class="tag ok">Running</span></h4><p>Port <code>3306</code></p><p>Version <code>MariaDB 13</code></p></div>
+                <div class="card-s"><h4>PHP <span class="tag blue">Ready</span></h4><p>Version <code>8.5.12</code></p><p>CGI <code>php-cgi</code></p></div>
+              </div>
+              <div class="log"><span><b>[notice]</b> AH00489: Apache/2.4.69 configured</span><span><b>[notice]</b> AH00094: Command line: httpd -f config/httpd.conf</span><span><b>[mysqld]</b> ready for connections. port: 3306</span></div>
             </div>
-            <div class="log"><span>[mpm_event:notice] AH00489: Apache/2.4.69 configured</span><span>[core:notice] AH00094: Command line: httpd -f config/httpd.conf</span></div>
           </div>
         </div>
       </div>
@@ -70,31 +81,54 @@
   <section class="stack">
     <div class="wrap">
       <ul class="chips">
-        <li>Apache 2.4</li><li>MariaDB / MySQL</li><li>phpMyAdmin</li><li>PHP 8.2 – 8.5</li><li>Local HTTPS</li><li>.test domains</li>
+        <li>Apache 2.4</li><li>MariaDB / MySQL</li><li>phpMyAdmin</li><li>PHP 8.2 – 8.5</li><li>Local HTTPS</li><li>.test domains</li><li>Tauri + React</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="wrap stats-in">
+      <div class="stat reveal"><b>4</b><span data-i18n="s1">package formats</span></div>
+      <div class="stat reveal"><b>8.2–8.5</b><span data-i18n="s2">PHP versions detected</span></div>
+      <div class="stat reveal"><b>0</b><span data-i18n="s3">telemetry, ever</span></div>
+      <div class="stat reveal"><b>MIT</b><span data-i18n="s4">free and open source</span></div>
     </div>
   </section>
 
   <section id="features" class="section">
     <div class="wrap">
+      <span class="eyebrow" data-i18n="f.eyebrow">Features</span>
       <h2 data-i18n="f.title">Everything you need to build PHP sites</h2>
       <p class="sub" data-i18n="f.sub">A lightweight alternative to XAMPP/LAMPP, with a modern interface and none of the manual setup.</p>
       <div class="grid">
-        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div><h3 data-i18n="f1.t">One-click services</h3><p data-i18n="f1.d">Start, stop and monitor Apache, MariaDB/MySQL and PHP from one window or from the system tray.</p></article>
-        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/><path d="m14 4-4 16"/></svg></div><h3 data-i18n="f2.t">Multiple PHP versions</h3><p data-i18n="f2.d">Detects every PHP 8.2–8.5 installed on your system and lets you pick a version per project.</p></article>
-        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></div><h3 data-i18n="f3.t">Projects & virtual hosts</h3><p data-i18n="f3.d">Point a folder at a <code>.test</code> domain in seconds. Hosts entries are managed for you through polkit.</p></article>
-        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3 data-i18n="f4.t">Local HTTPS</h3><p data-i18n="f4.d">Generates a local certificate authority and trusts it in your system and browsers.</p></article>
-        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></div><h3 data-i18n="f5.t">Database tools</h3><p data-i18n="f5.d">Create, import, export and back up databases and users, with phpMyAdmin built in.</p></article>
-        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></div><h3 data-i18n="f6.t">Configs, logs, terminal</h3><p data-i18n="f6.d">Edit configuration with backups, read logs live and open a terminal with PHP ready in PATH.</p></article>
-        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></div><h3 data-i18n="f7.t">Import from XAMPP</h3><p data-i18n="f7.d">Bring your existing <code>/opt/lampp</code> projects over without starting from scratch.</p></article>
-        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></svg></div><h3 data-i18n="f8.t">Built-in updates</h3><p data-i18n="f8.d">Checks GitHub for new releases and offers to update, verifying every download with a checksum.</p></article>
-        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.2A10 10 0 0 1 12 4c7 0 10 8 10 8a13 13 0 0 1-1.7 2.7"/><path d="M6.6 6.6A13 13 0 0 0 2 12s3 8 10 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="m2 2 20 20"/><path d="M14.1 14.1a3 3 0 0 1-4.2-4.2"/></svg></div><h3 data-i18n="f9.t">No telemetry</h3><p data-i18n="f9.d">Everything stays on your machine. Open source under the MIT license, in English and Persian (RTL).</p></article>
+      <article class="feat reveal"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-zap"/></svg></div><h3 data-i18n="f1.t">One-click services</h3><p data-i18n="f1.d">Start, stop and monitor Apache, MariaDB/MySQL and PHP from one window or from the system tray.</p></article>
+      <article class="feat reveal"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-code"/></svg></div><h3 data-i18n="f2.t">Multiple PHP versions</h3><p data-i18n="f2.d">Detects every PHP 8.2–8.5 installed on your system and lets you pick a version per project.</p></article>
+      <article class="feat reveal"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-globe"/></svg></div><h3 data-i18n="f3.t">Projects & virtual hosts</h3><p data-i18n="f3.d">Point a folder at a <code>.test</code> domain in seconds. Hosts entries are managed for you through polkit.</p></article>
+      <article class="feat reveal"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-lock"/></svg></div><h3 data-i18n="f4.t">Local HTTPS</h3><p data-i18n="f4.d">Generates a local certificate authority and trusts it in your system and browsers.</p></article>
+      <article class="feat reveal"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-db"/></svg></div><h3 data-i18n="f5.t">Database tools</h3><p data-i18n="f5.d">Create, import, export and back up databases and users, with phpMyAdmin built in.</p></article>
+      <article class="feat reveal"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-wrench"/></svg></div><h3 data-i18n="f6.t">Configs, logs, terminal</h3><p data-i18n="f6.d">Edit configuration with backups, read logs live and open a terminal with PHP ready in PATH.</p></article>
+      <article class="feat reveal"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-download"/></svg></div><h3 data-i18n="f7.t">Import from XAMPP</h3><p data-i18n="f7.d">Bring your existing <code>/opt/lampp</code> projects over without starting from scratch.</p></article>
+      <article class="feat reveal"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-refresh"/></svg></div><h3 data-i18n="f8.t">Built-in updates</h3><p data-i18n="f8.d">Checks GitHub for new releases and offers to update, verifying every download with a checksum.</p></article>
+      <article class="feat reveal"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-eyeoff"/></svg></div><h3 data-i18n="f9.t">No telemetry</h3><p data-i18n="f9.d">Everything stays on your machine. Open source under the MIT license, in English and Persian (RTL).</p></article>
       </div>
     </div>
   </section>
 
-  <section id="install" class="section alt">
+  <section class="section alt" id="how">
     <div class="wrap">
+      <span class="eyebrow" data-i18n="h.eyebrow">How it works</span>
+      <h2 data-i18n="h.title">From download to localhost in three steps</h2>
+      <div class="steps">
+        <div class="step reveal"><span class="num">1</span><h3 data-i18n="h1.t">Install</h3><p data-i18n="h1.d">Install the package for your distribution. Apache, MariaDB and PHP come along as dependencies.</p></div>
+        <div class="step reveal"><span class="num">2</span><h3 data-i18n="h2.t">Start the services</h3><p data-i18n="h2.d">Open the app and press Start All. phpMyAdmin and the default site are ready on localhost.</p></div>
+        <div class="step reveal"><span class="num">3</span><h3 data-i18n="h3.t">Build</h3><p data-i18n="h3.d">Drop your code in <code>~/LinuxDevStackBox/www</code> or connect any folder as a <code>.test</code> site.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="section">
+    <div class="wrap">
+      <span class="eyebrow" data-i18n="i.eyebrow">Install</span>
       <h2 data-i18n="i.title">Install</h2>
       <p class="sub" data-i18n="i.sub">Pick your distribution. Native packages install Apache, MariaDB and PHP automatically.</p>
       <div class="tabs" role="tablist">
@@ -134,12 +168,30 @@
         <div class="code"><code>chmod +x LinuxDevStackBox_*.AppImage &amp;&amp; ./LinuxDevStackBox_*.AppImage</code><button class="copy" data-i18n="copy">Copy</button></div>
         <p class="muted small" data-i18n="i.ai3">If the AppImage does not start, install FUSE (<code>libfuse2</code>). A blank window? Run it with <code>WEBKIT_DISABLE_DMABUF_RENDERER=1</code>.</p>
       </div>
-      <p class="muted small" data-i18n="i.after">After installing, open LinuxDevStackBox, start Apache and MySQL, then visit <code>http://localhost:8080/</code> and <code>http://localhost:8080/phpmyadmin/</code>.</p>
+      <p class="muted small center" data-i18n="i.after">After installing, open LinuxDevStackBox, start Apache and MySQL, then visit <code>http://localhost:8080/</code> and <code>http://localhost:8080/phpmyadmin/</code>.</p>
+    </div>
+  </section>
+
+  <section id="docs" class="section alt">
+    <div class="wrap">
+      <span class="eyebrow" data-i18n="dc.eyebrow">Documentation</span>
+      <h2 data-i18n="dc.title">Learn your way around</h2>
+      <p class="sub" data-i18n="dc.sub">Guides for every screen, adapted for Linux from the original DevStackBox documentation.</p>
+      <div class="doc-grid">
+      <a class="doc-card reveal" href="docs.html#install"><div class="ic sm"><svg class="i " aria-hidden="true"><use href="#i-box"/></svg></div><div><h3 data-i18n="d1.t">Installation</h3><p data-i18n="d1.d">Packages for every major distribution and the AppImage.</p></div><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="doc-card reveal" href="docs.html#projects"><div class="ic sm"><svg class="i " aria-hidden="true"><use href="#i-globe"/></svg></div><div><h3 data-i18n="d2.t">Projects & virtual hosts</h3><p data-i18n="d2.d">Connect any folder, pick a PHP version, use .test domains.</p></div><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="doc-card reveal" href="docs.html#https"><div class="ic sm"><svg class="i " aria-hidden="true"><use href="#i-lock"/></svg></div><div><h3 data-i18n="d3.t">Local HTTPS</h3><p data-i18n="d3.d">A trusted local CA for localhost and your projects.</p></div><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="doc-card reveal" href="docs.html#databases"><div class="ic sm"><svg class="i " aria-hidden="true"><use href="#i-db"/></svg></div><div><h3 data-i18n="d4.t">Databases & backups</h3><p data-i18n="d4.d">Users, import/export and full ZIP backups.</p></div><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="doc-card reveal" href="docs.html#troubleshooting"><div class="ic sm"><svg class="i " aria-hidden="true"><use href="#i-wrench"/></svg></div><div><h3 data-i18n="d5.t">Troubleshooting</h3><p data-i18n="d5.d">Ports, services, blank windows and permissions.</p></div><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="doc-card reveal" href="docs.html#paths"><div class="ic sm"><svg class="i " aria-hidden="true"><use href="#i-folder"/></svg></div><div><h3 data-i18n="d6.t">Files & folders</h3><p data-i18n="d6.d">Where your projects, config, logs and data live.</p></div><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="center mt"><a class="btn primary" href="docs.html"><svg class="i " aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="dc.all">Open the full documentation</span></a></p>
     </div>
   </section>
 
   <section id="download" class="section">
     <div class="wrap">
+      <span class="eyebrow" data-i18n="d.eyebrow">Download</span>
       <h2 data-i18n="d.title">Download</h2>
       <p class="sub"><span data-i18n="d.latest">Latest release</span>: <strong id="rel-name">…</strong></p>
       <div class="dl-grid" id="dl-grid">
@@ -151,26 +203,48 @@
 
   <section id="faq" class="section alt">
     <div class="wrap narrow">
+      <span class="eyebrow" data-i18n="q.eyebrow">FAQ</span>
       <h2 data-i18n="q.title">FAQ</h2>
       <details><summary data-i18n="q1.q">Why does Apache run on port 8080?</summary><p data-i18n="q1.a">Linux does not let normal users open ports below 1024. LinuxDevStackBox uses 8080 (HTTPS 8443) unless your system allows low ports: <code>sudo sysctl net.ipv4.ip_unprivileged_port_start=80</code>.</p></details>
       <details><summary data-i18n="q2.q">Where are my projects and data?</summary><p data-i18n="q2.a">Projects live in <code>~/LinuxDevStackBox/www</code>. Configuration, logs and databases are in <code>~/.local/share/linuxdevstackbox</code>.</p></details>
       <details><summary data-i18n="q3.q">How do I add another PHP version?</summary><p data-i18n="q3.a">Install it with your package manager (for example <code>php8.4-cgi</code> from the Ondřej PPA). LinuxDevStackBox detects it automatically.</p></details>
-      <details><summary data-i18n="q4.q">Will it conflict with the Apache/MariaDB services of my distribution?</summary><p data-i18n="q4.a">The app runs its own instances. If MariaDB from systemd already uses port 3306, stop it with <code>sudo systemctl disable --now mariadb</code>.</p></details>
+      <details><summary data-i18n="q4.q">Will it conflict with the Apache/MariaDB services of my distribution?</summary><p data-i18n="q4.a">The app runs its own instances. If MariaDB from systemd already uses port 3306, stop it with <code>sudo systemctl disable --now mariadb</code> or change the port in the app.</p></details>
       <details><summary data-i18n="q5.q">What is the relation to DevStackBox?</summary><p data-i18n="q5.a">LinuxDevStackBox is a Linux port of the Windows project <a href="https://github.com/DevStackBox/DevStackBox" target="_blank" rel="noopener">DevStackBox</a> by Nomad Programmer, maintained by mamsm-dev.</p></details>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap cta-in">
+      <h2 data-i18n="cta.title">Ready to build?</h2>
+      <p data-i18n="cta.sub">Install LinuxDevStackBox and have a working PHP stack in minutes.</p>
+      <div class="cta"><a class="btn primary lg" href="#download"><svg class="i " aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="hero.download">Download</span></a><a class="btn ghost lg" href="docs.html"><svg class="i " aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="hero.docs">Read the docs</span></a></div>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-in">
-    <div><img src="assets/icon.png" alt="" width="24" height="24"> <strong>LinuxDevStackBox</strong> <span class="muted" id="foot-ver"></span></div>
-    <div class="foot-links">
-      <a href="https://github.com/mamsm-dev/LinuxDevStackBox" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://github.com/mamsm-dev/LinuxDevStackBox/issues" target="_blank" rel="noopener">Issues</a>
-      <a href="https://github.com/mamsm-dev/LinuxDevStackBox/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="foot.license">MIT License</a>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="28" height="28"><span>LinuxDevStackBox</span></a>
+      <p class="muted small" data-i18n="foot.tag">A free, local PHP development environment for Linux.</p>
+      <p class="muted small" id="foot-ver"></p>
     </div>
-    <p class="muted small" data-i18n="foot.credit">A Linux port of DevStackBox. © 2026 DevStackBox and mamsm-dev.</p>
+    <div class="foot-col"><h5 data-i18n="foot.product">Product</h5>
+      <a href="index.html#features" data-i18n="nav.features">Features</a>
+      <a href="index.html#install" data-i18n="nav.install">Install</a>
+      <a href="index.html#download" data-i18n="nav.download">Download</a>
+      <a href="docs.html" data-i18n="nav.docs">Docs</a></div>
+    <div class="foot-col"><h5 data-i18n="foot.project">Project</h5>
+      <a href="https://github.com/mamsm-dev/LinuxDevStackBox" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/mamsm-dev/LinuxDevStackBox/releases" target="_blank" rel="noopener" data-i18n="foot.releases">Releases</a>
+      <a href="https://github.com/mamsm-dev/LinuxDevStackBox/issues" target="_blank" rel="noopener">Issues</a>
+      <a href="https://github.com/mamsm-dev/LinuxDevStackBox/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="foot.license">MIT License</a></div>
+    <div class="foot-col"><h5 data-i18n="foot.thanks">Credits</h5>
+      <a href="https://github.com/DevStackBox/DevStackBox" target="_blank" rel="noopener">DevStackBox</a>
+      <a href="https://www.nomadprogrammer.in/" target="_blank" rel="noopener">Nomad Programmer</a>
+      <a href="https://github.com/mamsm-dev" target="_blank" rel="noopener">mamsm-dev</a></div>
   </div>
+  <div class="wrap foot-bottom"><p class="muted small" data-i18n="foot.credit">A Linux port of DevStackBox. © 2026 DevStackBox and mamsm-dev.</p></div>
 </footer>
 
 <script src="script.js"></script>
