@@ -1,3 +1,5 @@
+<p align="center"><img src="src-tauri/icons/128x128@2x.png" alt="LinuxDevStackBox" width="128"></p>
+
 # LinuxDevStackBox
 
 [English](README.md) · [فارسی](README.fa.md)
