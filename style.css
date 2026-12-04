@@ -279,3 +279,4 @@ html[lang="fa"] [data-l="en"]{display:none!important}
 @media (pointer:coarse){.btn,.tabs button,summary,.icon-btn{min-height:44px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.mock{transform:none}}
 .prose td:nth-child(2) code{white-space:nowrap;overflow-wrap:normal}
+.brand img{width:38px;height:38px;object-fit:contain}.foot .brand img{width:34px;height:34px}
