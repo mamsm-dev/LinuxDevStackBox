@@ -118,7 +118,7 @@ export function Sidebar({
             transition={{ delay: 0.2 }}
             className="text-xs text-muted-foreground text-center"
           >
-            <a href="https://www.nomadprogrammer.in/" onClick={(event) => { event.preventDefault(); void openExternalUrl("https://www.nomadprogrammer.in/"); }} className="inline-flex items-center gap-1.5 hover:text-foreground">
+            <a href="https://github.com/mamsm-dev" onClick={(event) => { event.preventDefault(); void openExternalUrl("https://github.com/mamsm-dev"); }} className="inline-flex items-center gap-1.5 hover:text-foreground">
               {t("sidebar.builtWithLove", "Built with Love")}
               <Heart aria-hidden="true" className="h-3.5 w-3.5 fill-red-500 text-red-500" />
             </a>
