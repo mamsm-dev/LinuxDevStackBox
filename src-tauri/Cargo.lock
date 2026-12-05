@@ -770,7 +770,7 @@ dependencies = [
 
 [[package]]
 name = "linuxdevstackbox"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "flate2",
  "futures-util",

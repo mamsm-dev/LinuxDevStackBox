@@ -4,6 +4,13 @@ All notable changes to LinuxDevStackBox (a Linux port of DevStackBox) are docume
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.5]
+
+### Changed
+
+- The "Built with Love" link in the sidebar opens this project on GitHub instead of the original author's website.
+- README header uses the new wide banner.
+
 ## [0.2.4]
 
 ### Changed
