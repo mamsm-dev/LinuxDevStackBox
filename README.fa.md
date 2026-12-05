@@ -2,7 +2,7 @@
 
 <div dir="rtl">
 
-<p align="center"><img src="docs/images/cover.jpg" alt="LinuxDevStackBox - محیط مدیریت توسعه برای لینوکس" width="100%"></p>
+<p align="center"><img src="docs/images/banner.jpg" alt="LinuxDevStackBox - محیط مدیریت توسعه برای لینوکس" width="100%"></p>
 
 # LinuxDevStackBox
 
