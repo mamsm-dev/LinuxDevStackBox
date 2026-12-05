@@ -4,6 +4,13 @@ All notable changes to LinuxDevStackBox (a Linux port of DevStackBox) are docume
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.4]
+
+### Changed
+
+- Logo is now shown on a light rounded tile so it stays visible in dark mode (app icons, sidebar, website). The sidebar logo is larger.
+- Arch package installs icons in more sizes (32–512) and refreshes the icon and desktop caches on install/upgrade, so the taskbar and application menu pick up the new icon.
+
 ## [0.2.3]
 
 ### Changed

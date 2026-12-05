@@ -32,7 +32,7 @@ export function Sidebar({
       <div className="p-4 border-b border-border flex items-center justify-between">
         {collapsed ? (
           <div className="flex w-full flex-col items-center gap-2">
-            <AppLogo className="h-7 w-7" />
+            <AppLogo className="h-10 w-10" />
             <Button
               variant="ghost"
               size="icon"
@@ -48,9 +48,9 @@ export function Sidebar({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.2 }}
-              className="flex items-center space-x-2 min-w-0"
+              className="flex items-center space-x-3 min-w-0"
             >
-              <AppLogo />
+              <AppLogo className="h-12 w-12" />
               <div className="min-w-0">
                 <h2 className="font-semibold text-sm truncate">LinuxDevStackBox</h2>
                 <p className="text-xs text-muted-foreground">v{APP_VERSION}</p>

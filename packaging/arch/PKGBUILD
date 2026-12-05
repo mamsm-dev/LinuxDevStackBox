@@ -3,7 +3,7 @@
 # Build first:  npx tauri build --no-bundle --ci
 # Then:         cd packaging/arch && makepkg -f
 pkgname=linuxdevstackbox
-pkgver=${LDSB_VERSION:-0.2.3}
+pkgver=${LDSB_VERSION:-0.2.4}
 pkgrel=1
 pkgdesc='Local PHP development environment (Apache, MariaDB, phpMyAdmin, PHP) - Linux port of DevStackBox'
 arch=('x86_64')
@@ -13,6 +13,7 @@ depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'apache' 'mariadb' 'p
 optdepends=('nss: trust the local HTTPS CA in Firefox/Chromium'
             'openssl: local HTTPS certificates')
 options=('!strip' '!debug')
+install=linuxdevstackbox.install
 
 package() {
   local root="$startdir/../.."
@@ -27,7 +28,9 @@ package() {
   find "$pkgdir/usr/lib/LinuxDevStackBox" -type f -exec chmod 644 {} +
 
   install -Dm644 "$startdir/linuxdevstackbox.desktop" "$pkgdir/usr/share/applications/linuxdevstackbox.desktop"
-  install -Dm644 "$root/src-tauri/icons/128x128.png" "$pkgdir/usr/share/icons/hicolor/128x128/apps/linuxdevstackbox.png"
-  install -Dm644 "$root/src-tauri/icons/128x128@2x.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/linuxdevstackbox.png"
+  for spec in "32:32x32" "64:64x64" "128:128x128" "256:128x128@2x" "512:icon"; do
+    size="${spec%%:*}"; file="${spec#*:}"
+    install -Dm644 "$root/src-tauri/icons/$file.png" "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/linuxdevstackbox.png"
+  done
   install -Dm644 "$root/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

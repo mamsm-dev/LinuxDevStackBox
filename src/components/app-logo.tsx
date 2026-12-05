@@ -9,9 +9,9 @@ export function AppLogo({ className }: AppLogoProps) {
     <img
       src="/logo.png"
       alt="LinuxDevStackBox"
-      width={32}
-      height={32}
-      className={cn("h-8 w-8 object-contain", className)}
+      width={48}
+      height={48}
+      className={cn("h-8 w-8 rounded-xl object-contain", className)}
     />
   );
 }

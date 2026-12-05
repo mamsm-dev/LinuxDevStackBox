@@ -1,0 +1,8 @@
+refresh_caches() {
+  gtk-update-icon-cache -q -t -f usr/share/icons/hicolor 2>/dev/null || true
+  update-desktop-database -q usr/share/applications 2>/dev/null || true
+}
+
+post_install() { refresh_caches; }
+post_upgrade() { refresh_caches; }
+post_remove() { refresh_caches; }
