@@ -19,10 +19,6 @@ dist/
 dist-ssr/
 *.local
 
-# Generated logo assets (source: docs/images/logo/)
-public/logo.svg
-public/logo-dark.svg
-public/favicon.ico
 
 # Environment variable files - never commit secrets
 .env
