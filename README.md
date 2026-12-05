@@ -1,4 +1,4 @@
-<p align="center"><img src="src-tauri/icons/128x128@2x.png" alt="LinuxDevStackBox" width="128"></p>
+<p align="center"><img src="docs/images/cover.jpg" alt="LinuxDevStackBox - A Dev Environment Manager for Linux" width="100%"></p>
 
 # LinuxDevStackBox
 

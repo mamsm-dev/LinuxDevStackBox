@@ -2,6 +2,8 @@
 
 <div dir="rtl">
 
+<p align="center"><img src="docs/images/cover.jpg" alt="LinuxDevStackBox - محیط مدیریت توسعه برای لینوکس" width="100%"></p>
+
 # LinuxDevStackBox
 
 [English](README.md) · [فارسی](README.fa.md)
