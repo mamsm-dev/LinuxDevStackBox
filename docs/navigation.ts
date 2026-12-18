@@ -34,6 +34,7 @@ export const docsNav: NavSection[] = [
       { title: "Configuration editor", slug: "user-guide/configuration-editor" },
       { title: "Local HTTPS", slug: "user-guide/local-https" },
       { title: "Databases and users", slug: "user-guide/databases" },
+      { title: "PostgreSQL", slug: "user-guide/postgresql" },
       { title: "SQL import, export and backups", slug: "user-guide/database-backups" },
       { title: "Full backup and restore", slug: "user-guide/full-backup" },
       { title: "Logs", slug: "user-guide/logs" },

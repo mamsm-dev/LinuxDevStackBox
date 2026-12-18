@@ -124,6 +124,30 @@
     {
       "route": "/logs/management",
       "guide": "user-guide/logs"
+    },
+    {
+      "route": "/services/postgres",
+      "guide": "user-guide/postgresql"
+    },
+    {
+      "route": "/services/postgres/databases",
+      "guide": "user-guide/postgresql"
+    },
+    {
+      "route": "/services/postgres/roles",
+      "guide": "user-guide/postgresql"
+    },
+    {
+      "route": "/services/postgres/backups",
+      "guide": "user-guide/postgresql"
+    },
+    {
+      "route": "/services/postgres/logs",
+      "guide": "user-guide/postgresql"
+    },
+    {
+      "route": "/services/postgres/config",
+      "guide": "user-guide/postgresql"
     }
   ],
   "redirects": [

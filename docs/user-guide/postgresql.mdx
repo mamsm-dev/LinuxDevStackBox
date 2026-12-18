@@ -1,0 +1,44 @@
+---
+title: "PostgreSQL"
+description: "Run a local PostgreSQL server, manage databases and roles, back up and restore, and open pgAdmin 4."
+---
+
+# PostgreSQL
+
+LinuxDevStackBox can run PostgreSQL next to MariaDB/MySQL. It is optional: install the distribution packages first (`postgresql` on Debian, Ubuntu and Arch; `postgresql-server` on Fedora; add `php-pgsql` for PHP) or run `bash scripts/install-deps.sh postgres`.
+
+The app starts **its own instance**. The data lives in `~/.local/share/linuxdevstackbox/postgres-data`, the server listens on `127.0.0.1:5432`, and the superuser is `postgres`. Connections from this computer are trusted, so no password is needed. Keep the distribution's own `postgresql` service disabled; it would use the same port.
+
+## Start and stop
+
+Use the **PostgreSQL** card on **Services**, or **Services → PostgreSQL → Overview**. The first start creates the data directory with `initdb` (UTF-8). The card shows the port and version, and the overview offers a copyable connection string such as `postgresql://postgres@127.0.0.1:5432/postgres`.
+
+If the data directory was created by another major version, the app refuses to start and tells you which version to install. If port 5432 is busy, change `port` in the Config tab or stop the other server.
+
+## Databases
+
+**Databases** lists every non-system database with its owner, table and view counts and size. Create a database (optionally choosing an owner role), back one up, or drop it. Dropping disconnects its sessions and cannot be undone. `postgres`, `template0` and `template1` are protected.
+
+## Roles
+
+**Roles** lists login roles and their attributes. You can create roles (with optional password, `CREATEDB` and `SUPERUSER`), change or remove a password and drop a role. A role that still owns a database cannot be dropped. Because local connections are trusted, a password is only enforced if you change `pg_hba.conf` yourself.
+
+## Backups
+
+**Backups** creates plain SQL dumps with `pg_dump`/`pg_dumpall` in `~/.local/share/linuxdevstackbox/backups/postgres`.
+
+- A single-database backup includes `CREATE DATABASE`, so restoring it needs no target.
+- **Restore from .sql file** runs a dump through `psql`. Enter a database name to restore into it (it is created when missing); leave it empty for dumps that create their own database.
+- Restoring a dump made with `--clean` replaces existing objects.
+
+## Logs and configuration
+
+**Logs** shows the end of `postgres.log`. **Config** edits `postgresql.conf` and checks it with `postgres -C` before saving, so a broken file is never written. Restart PostgreSQL to apply changes. The access rules (`pg_hba.conf`) are generated once and only allow local connections.
+
+## pgAdmin 4
+
+Choose **Install pgAdmin 4** on the overview. The app creates a private Python environment under `~/.local/share/linuxdevstackbox/pgadmin` and installs the `pgadmin4` package from PyPI. This needs `python3` (with `python3-venv` on Debian/Ubuntu) and internet access, and takes a few minutes. Afterwards **Start/Open** runs pgAdmin on `http://127.0.0.1:5050` in desktop mode without a login. Add a server in pgAdmin with host `127.0.0.1`, port `5432`, user `postgres` and no password.
+
+## PHP
+
+When the system PHP provides `pgsql` and `pdo_pgsql`, new PHP profiles enable them automatically. For an existing profile enable them under **Services → PHP → Extensions**.
