@@ -3,9 +3,9 @@
 # Build first:  npx tauri build --no-bundle --ci
 # Then:         cd packaging/arch && makepkg -f
 pkgname=linuxdevstackbox
-pkgver=${LDSB_VERSION:-0.3.0}
+pkgver=${LDSB_VERSION:-0.4.0}
 pkgrel=1
-pkgdesc='Local PHP development environment (Apache, MariaDB, PostgreSQL, phpMyAdmin, PHP) - Linux port of DevStackBox'
+pkgdesc='Local web development environment for PHP and Node.js (Apache, MariaDB, PostgreSQL, Redis, phpMyAdmin) - Linux port of DevStackBox'
 arch=('x86_64')
 url='https://github.com/mamsm-dev/LinuxDevStackBox'
 license=('MIT')

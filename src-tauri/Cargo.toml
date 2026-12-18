@@ -1,7 +1,7 @@
 [package]
 name = "linuxdevstackbox"
-version = "0.3.0"
-description = "A lightweight, open-source local development environment for PHP developers on Linux (Linux port of DevStackBox)"
+version = "0.4.0"
+description = "A lightweight, open-source local development environment for PHP and Node.js developers on Linux (Linux port of DevStackBox)"
 authors = ["Nomad Programmer <hello@devstackbox.com>"]
 edition = "2021"
 

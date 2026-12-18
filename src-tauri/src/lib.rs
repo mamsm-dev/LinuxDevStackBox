@@ -26,6 +26,11 @@ use crate::commands::mysql::{
     get_mysql_status, list_mysql_databases, list_mysql_databases_detailed, list_mysql_users,
     set_mysql_user_password, start_mysql, stop_mysql, toggle_mysql,
 };
+use crate::commands::devtools::{
+    clear_dev_log, detect_node_project, pick_project_folder, get_dev_log, get_node_info, list_dev_services,
+    list_node_apps, remove_node_app, save_node_app, set_node_app_domain, start_dev_service,
+    start_node_app, stop_dev_service, stop_node_app,
+};
 use crate::commands::pgadmin::{get_pgadmin_status, install_pgadmin, start_pgadmin, stop_pgadmin};
 use crate::commands::postgres::{
     backup_postgres_database, create_postgres_database, create_postgres_role,
@@ -83,6 +88,20 @@ pub fn run() {
             test_apache_config,
             test_mysql_config,
             get_postgres_status,
+            list_dev_services,
+            start_dev_service,
+            stop_dev_service,
+            get_dev_log,
+            clear_dev_log,
+            list_node_apps,
+            save_node_app,
+            remove_node_app,
+            start_node_app,
+            stop_node_app,
+            set_node_app_domain,
+            detect_node_project,
+            pick_project_folder,
+            get_node_info,
             get_pgadmin_status,
             install_pgadmin,
             start_pgadmin,

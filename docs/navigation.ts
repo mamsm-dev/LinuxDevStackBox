@@ -35,6 +35,7 @@ export const docsNav: NavSection[] = [
       { title: "Local HTTPS", slug: "user-guide/local-https" },
       { title: "Databases and users", slug: "user-guide/databases" },
       { title: "PostgreSQL", slug: "user-guide/postgresql" },
+      { title: "Node.js apps and dev services", slug: "user-guide/nodejs" },
       { title: "SQL import, export and backups", slug: "user-guide/database-backups" },
       { title: "Full backup and restore", slug: "user-guide/full-backup" },
       { title: "Logs", slug: "user-guide/logs" },

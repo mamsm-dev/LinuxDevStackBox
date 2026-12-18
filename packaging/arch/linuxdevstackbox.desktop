@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=LinuxDevStackBox
-Comment=Local PHP development environment (Apache, MariaDB, phpMyAdmin, PHP)
+Comment=Local web development environment for PHP and Node.js
 Exec=linuxdevstackbox
 Icon=linuxdevstackbox
 Terminal=false

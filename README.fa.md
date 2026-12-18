@@ -12,7 +12,7 @@
 ![Linux](https://img.shields.io/badge/Linux-AppImage%20%7C%20deb%20%7C%20rpm%20%7C%20Arch-FCC624?style=flat-square&logo=linux&logoColor=black)
 ![Release](https://img.shields.io/github/v/release/mamsm-dev/LinuxDevStackBox?style=flat-square)
 
-**محیط توسعه محلی PHP برای لینوکس.** Apache، MySQL/MariaDB، PostgreSQL، phpMyAdmin و PHP در یک برنامه دسکتاپ که به‌صورت AppImage، `.deb`، `.rpm` و بسته Arch ارائه می‌شود. جایگزینی رایگان و مدرن برای XAMPP/LAMPP.
+**محیط توسعه وب محلی برای لینوکس، مناسب PHP و Node.js.** Apache، MySQL/MariaDB، PostgreSQL، Redis، MongoDB، Mailpit، phpMyAdmin، PHP و برنامه‌های Node.js شما در یک برنامه دسکتاپ که به‌صورت AppImage، `.deb`، `.rpm` و بسته Arch ارائه می‌شود. جایگزینی رایگان و مدرن برای XAMPP/LAMPP.
 
 LinuxDevStackBox نسخه لینوکسی پروژه [DevStackBox](https://github.com/DevStackBox/DevStackBox) است (که در اصل برای ویندوز نوشته شده بود؛ سازنده: Nomad Programmer) و توسط [mamsm-dev](https://github.com/mamsm-dev) نگهداری می‌شود. با Tauri (Rust) و React ساخته شده است.
 
@@ -26,6 +26,8 @@ LinuxDevStackBox نسخه لینوکسی پروژه [DevStackBox](https://github
 - HTTPS محلی با CA ساخته‌شده روی سیستم خودتان
 - مدیریت پایگاه داده (ساخت، ایمپورت، اکسپورت، بکاپ، کاربران و دسترسی‌ها) و phpMyAdmin همراه برنامه
 - پشتیبانی اختیاری از PostgreSQL: نمونه‌ی مستقل روی پورت ۵۴۳۲ با شروع/توقف، لاگ، ویرایش تنظیمات، دیتابیس‌ها، نقش‌ها، بکاپ/ریستور و نصب و اجرای pgAdmin 4
+- برنامه‌های Node.js: پوشه‌ی پروژه را اضافه کنید، با یک کلیک اجرا کنید، لاگ ببینید و دامنه‌ی `.test` بدهید (پروکسی معکوس Apache با پشتیبانی WebSocket)
+- سرویس‌های اختیاری توسعه: Redis، MongoDB و Mailpit (گیرنده‌ی ایمیل محلی) با شروع/توقف و لاگ
 - ویرایشگر تنظیمات با بکاپ، نمایش لاگ‌ها، بکاپ کامل و ترمینال داخلی
 - ایمپورت از XAMPP/LAMPP (مسیر `/opt/lampp`)
 - رابط فارسی (راست‌به‌چپ) و انگلیسی؛ بدون ارسال هیچ داده‌ای (telemetry)

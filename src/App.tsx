@@ -55,6 +55,7 @@ import { MysqlLayout } from "./pages/services/mysql/layout";
 import { MysqlOverviewPage } from "./pages/services/mysql";
 import { MysqlLogsPage } from "./pages/services/mysql/logs";
 import { MySqlConfigPage } from "./pages/services/mysql/config";
+import { NodePage } from "./pages/node";
 import { PostgresLayout } from "./pages/postgres/layout";
 import { PostgresOverviewPage } from "./pages/postgres/overview";
 import { PostgresDatabasesPage } from "./pages/postgres/databases";
@@ -347,6 +348,7 @@ function AppShell() {
               element={<Navigate to={ROUTES.settingsBackup.path} replace />}
             />
             <Route path={ROUTES.projects.path} element={<ProjectsPage />} />
+            <Route path={ROUTES.node.path} element={<NodePage />} />
             <Route path="/projects/:projectId" element={<ProjectDetailsPage />} />
 
             <Route path="*" element={<div className="space-y-3 py-8"><h1 className="text-xl font-semibold">{t("audit.notFound")}</h1><p>{t("audit.notFoundHelp")}</p><Button onClick={() => navigate("/")}>{t("audit.dashboard")}</Button></div>} />

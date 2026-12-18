@@ -8,6 +8,7 @@
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ApacheService, MySQLService, PHPService, PostgresService } from "./index";
+import { DevServices } from "./dev-services";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { ROUTES } from "@/lib/routes";
@@ -109,6 +110,8 @@ export function ServiceManager({
       />
 
       <PostgresService compact={compact} />
+
+      <DevServices />
 
       <PHPService
         status={services.php}

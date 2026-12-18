@@ -15,7 +15,7 @@ use crate::utils::process::{
     create_hidden_command, ensure_port_available, find_our_processes, is_our_process_running, kill_pid,
 };
 
-pub const APACHE_CONFIG_VERSION: u32 = 11;
+pub const APACHE_CONFIG_VERSION: u32 = 12;
 
 /// Path (relative to the `/php/` ScriptAlias) of the php-cgi binary inside a
 /// PHP runtime dir, e.g. `/php/php-cgi` or `/php/bin/php-cgi`.
@@ -58,6 +58,9 @@ fn module_lines(modules_dir: Option<&std::path::Path>, ssl: bool) -> String {
     push("env", "env");
     push("setenvif", "setenvif");
     push("rewrite", "rewrite");
+    push("proxy", "proxy");
+    push("proxy_http", "proxy_http");
+    push("proxy_wstunnel", "proxy_wstunnel");
     // mod_cgi is for prefork; threaded MPMs need mod_cgid.
     if mpm == Some("prefork") {
         push("cgi", "cgi");

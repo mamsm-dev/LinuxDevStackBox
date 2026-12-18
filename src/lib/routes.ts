@@ -5,6 +5,7 @@
 import {
   LayoutDashboard,
   FolderOpen,
+  Hexagon,
   Database,
   FileText,
   Settings,
@@ -41,6 +42,7 @@ export const ROUTES = {
     icon: LayoutDashboard,
   },
   projects: { path: "/projects", labelKey: "navigation.projects", defaultLabel: "Projects", icon: FolderOpen },
+  node: { path: "/node", labelKey: "navigation.node", defaultLabel: "Node.js", icon: Hexagon },
   services: {
     path: "/services",
     labelKey: "navigation.services",
@@ -272,6 +274,7 @@ export const SIDEBAR_ROUTES = [
   ROUTES.dashboard,
   ROUTES.services,
   ROUTES.projects,
+  ROUTES.node,
   ROUTES.databases,
   ROUTES.logs,
   ROUTES.terminal,

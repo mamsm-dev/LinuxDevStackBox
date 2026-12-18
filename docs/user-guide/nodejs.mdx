@@ -1,0 +1,31 @@
+---
+title: "Node.js apps and dev services"
+description: "Run Node.js projects, give them a local domain, and start Redis, MongoDB and Mailpit."
+---
+
+# Node.js apps and dev services
+
+LinuxDevStackBox is a web development environment for PHP and Node.js. Install Node.js yourself (for example with your distribution or nvm); the app runs your project through a login shell, so your normal `node`, `npm` and nvm setup is used.
+
+## Node.js apps
+
+Open **Node.js** in the sidebar and choose **Add app**. Pick the project folder; the app detects a start command (`npm run dev`, `npm start` or `node server.js`) and a port. Both can be edited.
+
+- **Start / Stop** runs the project in its own process group, so child processes stop with it.
+- The environment has `PORT` set, `NODE_ENV=development`, and `BROWSER=none`.
+- **Logs** shows the output of the app. Logs are stored in the app log folder.
+- **Domain** creates a `.test` virtual host in Apache that proxies to `127.0.0.1:<port>`. WebSocket connections (hot reload) are forwarded. Only this computer can reach it. Removing the domain removes the virtual host.
+
+## Dev services
+
+The **Services** page has cards for these optional tools. Install them with your distribution first; the app starts them on loopback only.
+
+| Service | Package | Port |
+| --- | --- | --- |
+| Redis | `redis` or `valkey` | 6379 |
+| MongoDB | `mongodb-org` or `mongodb` | 27017 |
+| Mailpit | download from the Mailpit releases | SMTP 1025, web 8025 |
+
+If a program is not in `PATH`, put it in `~/.local/share/linuxdevstackbox/tools/bin`; that folder is searched first.
+
+Point your app's mail setting to `127.0.0.1:1025` and read messages at `http://127.0.0.1:8025`.

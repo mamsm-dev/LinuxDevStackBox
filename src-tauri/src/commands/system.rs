@@ -169,6 +169,7 @@ pub async fn stop_all_services() -> Result<String, String> {
         Err(e) => results.push(format!("MySQL stop failed: {}", e)),
     }
 
+    crate::commands::devtools::stop_all_dev_processes();
     if crate::commands::pgadmin::is_running() {
         let _ = crate::commands::pgadmin::stop_pgadmin().await;
     }
@@ -379,7 +380,7 @@ pub async fn set_autostart(enabled: bool) -> Result<bool, String> {
     let path = autostart_path()?;
     if enabled {
         let entry = format!(
-            "[Desktop Entry]\nType=Application\nName=LinuxDevStackBox\nComment=Local PHP development environment\nExec={}\nTerminal=false\nX-GNOME-Autostart-enabled=true\n",
+            "[Desktop Entry]\nType=Application\nName=LinuxDevStackBox\nComment=Local web development environment\nExec={}\nTerminal=false\nX-GNOME-Autostart-enabled=true\n",
             autostart_exec()?
         );
         if let Some(parent) = path.parent() {

@@ -84,7 +84,7 @@ export function OnboardingDialog({
           <DialogDescription className="text-center">
             {t(
               "onboarding.description",
-              "A portable local PHP development environment with Apache, MySQL, and PHP 8.3 ready to go.",
+              "A local web development environment: Apache, MySQL, PostgreSQL, PHP and Node.js apps, ready to go.",
             )}
           </DialogDescription>
         </DialogHeader>

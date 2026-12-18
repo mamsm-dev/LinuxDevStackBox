@@ -53,8 +53,8 @@
   },
   "app": {
     "title": "LinuxDevStackBox",
-    "subtitle": "PHP Development Environment",
-    "description": "A lightweight, portable, open-source local development environment for PHP developers"
+    "subtitle": "Web Development Environment",
+    "description": "A lightweight, portable, open-source local development environment for PHP and Node.js developers"
   },
   "services": {
     "title": "Services",
@@ -269,7 +269,7 @@
   },
   "about": {
     "version": "Version",
-    "tagline": "Local PHP development environment for Linux.",
+    "tagline": "Local web development environment for Linux (PHP and Node.js).",
     "builtWith": "Built with Tauri, React, and Rust",
     "author": "Author",
     "github": "GitHub",
@@ -463,7 +463,7 @@
   },
   "onboarding": {
     "title": "Welcome to LinuxDevStackBox",
-    "description": "A portable local PHP development environment with Apache, MySQL, and PHP 8.3 ready to go.",
+    "description": "A local web development environment: Apache, MySQL, PostgreSQL, PHP and Node.js apps, ready to go.",
     "bundled": "Bundled",
     "callToAction": "Start all services now, or explore the dashboard first.",
     "exploreFirst": "Explore first",

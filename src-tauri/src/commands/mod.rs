@@ -4,6 +4,7 @@
 pub mod apache;
 pub mod app_update;
 pub mod config;
+pub mod devtools;
 pub mod fullbackup;
 pub mod logs;
 pub mod log_management;

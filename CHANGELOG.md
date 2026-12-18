@@ -4,6 +4,17 @@ All notable changes to LinuxDevStackBox (a Linux port of DevStackBox) are docume
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.4.0]
+
+### Added
+- Node.js apps page: add a project folder, start/stop it, view logs and attach a `.test` domain served through an Apache reverse proxy (WebSocket supported).
+- Optional dev services: Redis, MongoDB and Mailpit with start/stop and logs.
+- Generic managed-process helper with pid-reuse protection.
+
+### Changed
+- Wording now describes a web development environment for PHP and Node.js.
+- Apache config version bumped (proxy modules are loaded); existing configs are migrated with a backup.
+
 ## [0.3.0]
 
 ### Added

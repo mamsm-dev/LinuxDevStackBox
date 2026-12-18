@@ -1,7 +1,7 @@
 {
   "name": "linuxdevstackbox",
-  "version": "0.3.0",
-  "description": "A lightweight, portable, open-source local development environment for PHP developers on Linux (Linux port of DevStackBox)",
+  "version": "0.4.0",
+  "description": "A lightweight, portable, open-source local development environment for PHP and Node.js developers on Linux (Linux port of DevStackBox)",
   "type": "module",
   "scripts": {
     "predev": "node scripts/fetch-phpmyadmin-dist.mjs && node scripts/stage-phpmyadmin.mjs",

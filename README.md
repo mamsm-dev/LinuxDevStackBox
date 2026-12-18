@@ -8,7 +8,7 @@
 ![Linux](https://img.shields.io/badge/Linux-AppImage%20%7C%20deb%20%7C%20rpm%20%7C%20Arch-FCC624?style=flat-square&logo=linux&logoColor=black)
 ![Release](https://img.shields.io/github/v/release/mamsm-dev/LinuxDevStackBox?style=flat-square)
 
-**A local PHP development environment for Linux.** Apache, MySQL/MariaDB, PostgreSQL, phpMyAdmin and PHP, managed from one desktop app and distributed as an AppImage, `.deb`, `.rpm` and Arch package. A free alternative to XAMPP/LAMPP with a modern UI.
+**A local web development environment for Linux, for PHP and Node.js.** Apache, MySQL/MariaDB, PostgreSQL, Redis, MongoDB, Mailpit, phpMyAdmin, PHP and your Node.js apps, managed from one desktop app and distributed as an AppImage, `.deb`, `.rpm` and Arch package. A free alternative to XAMPP/LAMPP with a modern UI.
 
 LinuxDevStackBox is a Linux port of [DevStackBox](https://github.com/DevStackBox/DevStackBox) (originally for Windows) by Nomad Programmer, maintained by [mamsm-dev](https://github.com/mamsm-dev). It is built with Tauri (Rust) and React.
 
@@ -22,6 +22,8 @@ LinuxDevStackBox is a Linux port of [DevStackBox](https://github.com/DevStackBox
 - Local HTTPS with a generated local CA
 - Database manager (create, import, export, backup, users and grants) and bundled phpMyAdmin
 - Optional PostgreSQL: its own instance on port 5432 with start/stop, logs, config editor, databases, roles, backup/restore and one-click pgAdmin 4
+- Node.js apps: add a project folder, run it with one click, view logs and give it a `.test` domain (Apache reverse proxy, WebSocket-ready)
+- Optional dev services: Redis, MongoDB and Mailpit (local mail catcher) with start/stop and logs
 - Config editor with backups, log viewer, full backups and a built-in terminal
 - Import from XAMPP/LAMPP (`/opt/lampp`)
 - Persian (RTL) and English interface; no telemetry

@@ -20,6 +20,9 @@ pub struct VhostEntry {
     pub aliases: Vec<String>,
     #[serde(default)]
     pub project_root: String,
+    /// Reverse-proxy this hostname to a local app (Node.js) instead of serving PHP files.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub proxy_port: Option<u16>,
 }
 impl VhostEntry {
     pub fn localhost() -> Self {
@@ -32,6 +35,7 @@ impl VhostEntry {
             https: true,
             aliases: vec![],
             project_root: String::new(),
+            proxy_port: None,
         }
     }
     fn names(&self) -> impl Iterator<Item = &str> {
@@ -114,6 +118,9 @@ fn safe_root(root: &str) -> Result<String, String> {
     ))
 }
 pub fn render_site(site: &VhostEntry, tls: bool) -> Result<String, String> {
+    if let Some(backend) = site.proxy_port {
+        return Ok(render_proxy_site(site, backend, tls));
+    }
     let port = if tls {
         ssl::https_port()
     } else {
@@ -643,8 +650,72 @@ pub async fn add_vhost(
         https: https.unwrap_or(true),
         aliases,
         project_root,
+        proxy_port: previous_domain
+            .as_ref()
+            .and_then(|previous| old.iter().find(|s| &s.domain == previous))
+            .and_then(|site| site.proxy_port),
     });
     commit_sites(&old, &entries).await
+}
+
+/// Add a hostname that Apache reverse-proxies (HTTP and WebSocket) to `127.0.0.1:port`.
+pub async fn add_proxy_vhost(
+    domain: String,
+    port: u16,
+    project_root: String,
+    https: Option<bool>,
+) -> Result<(), String> {
+    let _guard = ssl::SITE_LOCK.lock().await;
+    let _process_lock = ssl::lock_configuration()?;
+    let domain = validate_new_name(&domain)?;
+    let project_root = safe_root(&project_root)?;
+    let old = load_vhosts()?;
+    if old.iter().any(|s| s.names().any(|n| n.eq_ignore_ascii_case(&domain))) {
+        return Err(format!("Hostname {domain} is already used."));
+    }
+    let nonce = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_nanos();
+    let mut entries = old.clone();
+    entries.push(VhostEntry {
+        id: format!("project-{}", ssl::site_id(&format!("{domain}-{nonce}"))),
+        php_version: None,
+        domain,
+        doc_root: project_root.clone(),
+        enabled: true,
+        https: https.unwrap_or(true),
+        aliases: vec![],
+        project_root,
+        proxy_port: Some(port),
+    });
+    commit_sites(&old, &entries).await
+}
+
+/// Virtual host for a reverse-proxied app: no PHP, no document root served.
+fn render_proxy_site(site: &VhostEntry, backend: u16, tls: bool) -> String {
+    let port = if tls {
+        ssl::https_port()
+    } else {
+        crate::utils::config_ports::apache_listen_port()
+    };
+    let mut conf = format!(
+        "\n<VirtualHost *:{port}>\nServerName {}\nProxyPreserveHost On\nProxyRequests Off\nProxyPass \"/.linuxdevstackbox-health\" !\n<Location \"/\">\nRequire local\n</Location>\nProxyPass \"/\" \"http://127.0.0.1:{backend}/\" upgrade=websocket\nProxyPassReverse \"/\" \"http://127.0.0.1:{backend}/\"\n",
+        site.domain
+    );
+    if !site.aliases.is_empty() {
+        conf.push_str(&format!("ServerAlias {}\n", site.aliases.join(" ")));
+    }
+    if tls {
+        conf.push_str(&format!(
+            "SSLEngine on\nSSLCertificateFile \"{}\"\nSSLCertificateKeyFile \"{}\"\n",
+            to_apache_path(&ssl::leaf(&site.domain)),
+            to_apache_path(&ssl::leaf_key(&site.domain))
+        ));
+    }
+    conf.push_str(&ssl::health_alias(&site.domain));
+    conf.push_str("</VirtualHost>\n");
+    conf
 }
 #[tauri::command]
 pub async fn set_project_php_version(

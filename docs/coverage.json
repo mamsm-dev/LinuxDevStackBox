@@ -126,6 +126,10 @@
       "guide": "user-guide/logs"
     },
     {
+      "route": "/node",
+      "guide": "user-guide/nodejs"
+    },
+    {
       "route": "/services/postgres",
       "guide": "user-guide/postgresql"
     },

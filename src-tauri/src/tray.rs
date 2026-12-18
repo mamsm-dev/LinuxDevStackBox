@@ -196,7 +196,7 @@ pub fn setup_tray(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
 
     let _tray = TrayIconBuilder::with_id("main")
         .menu(&menu)
-        .tooltip("LinuxDevStackBox - PHP Development Environment")
+        .tooltip("LinuxDevStackBox - Web Development Environment")
         .icon(icon)
         .on_menu_event(move |_app, event| {
             let app = _app.clone();
