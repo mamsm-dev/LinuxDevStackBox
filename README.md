@@ -8,7 +8,7 @@
 ![Linux](https://img.shields.io/badge/Linux-AppImage%20%7C%20deb%20%7C%20rpm%20%7C%20Arch-FCC624?style=flat-square&logo=linux&logoColor=black)
 ![Release](https://img.shields.io/github/v/release/mamsm-dev/LinuxDevStackBox?style=flat-square)
 
-**A local PHP development environment for Linux.** Apache, MySQL/MariaDB, phpMyAdmin and PHP, managed from one desktop app and distributed as an AppImage, `.deb`, `.rpm` and Arch package. A free alternative to XAMPP/LAMPP with a modern UI.
+**A local PHP development environment for Linux.** Apache, MySQL/MariaDB, PostgreSQL, phpMyAdmin and PHP, managed from one desktop app and distributed as an AppImage, `.deb`, `.rpm` and Arch package. A free alternative to XAMPP/LAMPP with a modern UI.
 
 LinuxDevStackBox is a Linux port of [DevStackBox](https://github.com/DevStackBox/DevStackBox) (originally for Windows) by Nomad Programmer, maintained by [mamsm-dev](https://github.com/mamsm-dev). It is built with Tauri (Rust) and React.
 
@@ -21,6 +21,7 @@ LinuxDevStackBox is a Linux port of [DevStackBox](https://github.com/DevStackBox
 - Project workspaces and virtual hosts (`.test` domains via `/etc/hosts`)
 - Local HTTPS with a generated local CA
 - Database manager (create, import, export, backup, users and grants) and bundled phpMyAdmin
+- Optional PostgreSQL: its own instance on port 5432 with start/stop, logs, config editor, databases, roles, backup/restore and one-click pgAdmin 4
 - Config editor with backups, log viewer, full backups and a built-in terminal
 - Import from XAMPP/LAMPP (`/opt/lampp`)
 - Persian (RTL) and English interface; no telemetry
@@ -43,6 +44,8 @@ The `.deb`, `.rpm` and Arch packages install Apache, MariaDB/MySQL and `php-cgi`
 | Apache | `apache2` | `httpd` | `apache` |
 | Database | `mariadb-server` or `mysql-server` | `mariadb-server` | `mariadb` |
 | PHP | `php-cgi php-cli php-mysql` | `php-cgi php-cli php-mysqlnd` | `php php-cgi` |
+
+PostgreSQL is optional and is not installed by the packages: install `postgresql` (Debian/Ubuntu, Arch) or `postgresql-server` (Fedora), plus `php-pgsql` for PHP, or run `bash scripts/install-deps.sh postgres`. LinuxDevStackBox runs its own instance with its own data directory, so the distribution's `postgresql` service should stay disabled (it also uses port 5432). pgAdmin 4 is installed from inside the app into a private Python environment (needs `python3` with `venv` and internet access).
 
 Or run `bash scripts/install-deps.sh`, which also disables the distribution's own Apache/MariaDB services so they do not clash with the app (they would otherwise compete for port 3306).
 

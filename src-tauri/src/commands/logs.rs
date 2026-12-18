@@ -10,6 +10,7 @@ fn log_filename(service: &str, php_version: Option<&str>) -> Result<String, Stri
         ("php", None) => Ok("php_error.log".into()),
         ("apache" | "httpd", None) => Ok("error.log".into()),
         ("mysql", None) => Ok("mysql.log".into()),
+        ("postgres", None) => Ok("postgres.log".into()),
         _ => Err(format!("Unknown service: {service}")),
     }
 }

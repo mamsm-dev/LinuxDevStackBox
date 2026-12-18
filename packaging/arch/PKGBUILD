@@ -3,15 +3,18 @@
 # Build first:  npx tauri build --no-bundle --ci
 # Then:         cd packaging/arch && makepkg -f
 pkgname=linuxdevstackbox
-pkgver=${LDSB_VERSION:-0.2.5}
+pkgver=${LDSB_VERSION:-0.3.0}
 pkgrel=1
-pkgdesc='Local PHP development environment (Apache, MariaDB, phpMyAdmin, PHP) - Linux port of DevStackBox'
+pkgdesc='Local PHP development environment (Apache, MariaDB, PostgreSQL, phpMyAdmin, PHP) - Linux port of DevStackBox'
 arch=('x86_64')
 url='https://github.com/mamsm-dev/LinuxDevStackBox'
 license=('MIT')
 depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'apache' 'mariadb' 'php' 'php-cgi' 'polkit' 'xdg-utils')
 optdepends=('nss: trust the local HTTPS CA in Firefox/Chromium'
-            'openssl: local HTTPS certificates')
+            'openssl: local HTTPS certificates'
+            'postgresql: PostgreSQL server (LinuxDevStackBox runs its own instance)'
+            'php-pgsql: PostgreSQL extensions for PHP (pgsql, pdo_pgsql)'
+            'python: install pgAdmin 4 from inside the app')
 options=('!strip' '!debug')
 install=linuxdevstackbox.install
 

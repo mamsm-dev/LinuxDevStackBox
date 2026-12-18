@@ -19,7 +19,7 @@ import { TAURI_COMMANDS } from "@/lib/commands";
 import type { ServiceName } from "@/types/services";
 
 interface WorkspaceConfigEditorProps {
-  service: ServiceName;
+  service: ServiceName | "postgres";
   title: string;
   filename: string;
   language?: string;

@@ -12,7 +12,7 @@
 ![Linux](https://img.shields.io/badge/Linux-AppImage%20%7C%20deb%20%7C%20rpm%20%7C%20Arch-FCC624?style=flat-square&logo=linux&logoColor=black)
 ![Release](https://img.shields.io/github/v/release/mamsm-dev/LinuxDevStackBox?style=flat-square)
 
-**محیط توسعه محلی PHP برای لینوکس.** Apache، MySQL/MariaDB، phpMyAdmin و PHP در یک برنامه دسکتاپ که به‌صورت AppImage، `.deb`، `.rpm` و بسته Arch ارائه می‌شود. جایگزینی رایگان و مدرن برای XAMPP/LAMPP.
+**محیط توسعه محلی PHP برای لینوکس.** Apache، MySQL/MariaDB، PostgreSQL، phpMyAdmin و PHP در یک برنامه دسکتاپ که به‌صورت AppImage، `.deb`، `.rpm` و بسته Arch ارائه می‌شود. جایگزینی رایگان و مدرن برای XAMPP/LAMPP.
 
 LinuxDevStackBox نسخه لینوکسی پروژه [DevStackBox](https://github.com/DevStackBox/DevStackBox) است (که در اصل برای ویندوز نوشته شده بود؛ سازنده: Nomad Programmer) و توسط [mamsm-dev](https://github.com/mamsm-dev) نگهداری می‌شود. با Tauri (Rust) و React ساخته شده است.
 
@@ -25,6 +25,7 @@ LinuxDevStackBox نسخه لینوکسی پروژه [DevStackBox](https://github
 - مدیریت پروژه‌ها و ویرچوال‌هاست (دامنه‌های `.test` از طریق `/etc/hosts`)
 - HTTPS محلی با CA ساخته‌شده روی سیستم خودتان
 - مدیریت پایگاه داده (ساخت، ایمپورت، اکسپورت، بکاپ، کاربران و دسترسی‌ها) و phpMyAdmin همراه برنامه
+- پشتیبانی اختیاری از PostgreSQL: نمونه‌ی مستقل روی پورت ۵۴۳۲ با شروع/توقف، لاگ، ویرایش تنظیمات، دیتابیس‌ها، نقش‌ها، بکاپ/ریستور و نصب و اجرای pgAdmin 4
 - ویرایشگر تنظیمات با بکاپ، نمایش لاگ‌ها، بکاپ کامل و ترمینال داخلی
 - ایمپورت از XAMPP/LAMPP (مسیر `/opt/lampp`)
 - رابط فارسی (راست‌به‌چپ) و انگلیسی؛ بدون ارسال هیچ داده‌ای (telemetry)
@@ -47,6 +48,8 @@ LinuxDevStackBox نسخه لینوکسی پروژه [DevStackBox](https://github
 | Apache | `apache2` | `httpd` | `apache` |
 | پایگاه داده | `mariadb-server` یا `mysql-server` | `mariadb-server` | `mariadb` |
 | PHP | `php-cgi php-cli php-mysql` | `php-cgi php-cli php-mysqlnd` | `php php-cgi` |
+
+PostgreSQL اختیاری است و همراه بسته‌ها نصب نمی‌شود: بسته `postgresql` (دبیان/اوبونتو و Arch) یا `postgresql-server` (فدورا) و برای PHP بسته `php-pgsql` را نصب کنید، یا `bash scripts/install-deps.sh postgres` را اجرا کنید. برنامه نمونه‌ی مستقل خودش را با پوشه‌ی داده‌ی جدا اجرا می‌کند؛ پس سرویس `postgresql` خود توزیع (که آن هم از پورت ۵۴۳۲ استفاده می‌کند) باید غیرفعال بماند. pgAdmin 4 از داخل خود برنامه در یک محیط پایتون جدا نصب می‌شود (به `python3` همراه `venv` و اینترنت نیاز دارد).
 
 یا `bash scripts/install-deps.sh` را اجرا کنید. این دستور سرویس‌های خود توزیع (Apache/MariaDB) را هم غیرفعال می‌کند تا با برنامه تداخل نداشته باشند (مثلاً روی پورت ۳۳۰۶).
 

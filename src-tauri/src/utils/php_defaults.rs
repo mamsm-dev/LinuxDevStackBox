@@ -4,7 +4,7 @@ use std::path::Path;
 pub const EXTENSIONS: &[&str] = &[
     "mysqli", "pdo_mysql", "pdo_sqlite", "sqlite3", "mbstring", "openssl", "curl", "gd", "zip",
     "intl", "fileinfo", "exif", "sockets", "sodium", "ctype", "iconv", "xml", "dom", "simplexml",
-    "xmlreader", "xmlwriter", "tokenizer", "phar", "posix",
+    "xmlreader", "xmlwriter", "tokenizer", "phar", "posix", "pgsql", "pdo_pgsql",
 ];
 
 /// Distribution PHP builds ship most extensions as shared objects that depend
@@ -14,7 +14,7 @@ fn dependencies(name: &str) -> &'static [&'static str] {
     match name {
         "mysqli" => &["mysqlnd"],
         "pdo_mysql" => &["pdo", "mysqlnd"],
-        "pdo_sqlite" => &["pdo"],
+        "pdo_sqlite" | "pdo_pgsql" => &["pdo"],
         "dom" | "simplexml" | "xmlreader" | "xmlwriter" => &["xml"],
         _ => &[],
     }

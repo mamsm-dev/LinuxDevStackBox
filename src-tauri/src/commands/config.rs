@@ -15,6 +15,7 @@ fn config_file_for(service: &str) -> Result<PathBuf, String> {
     let config_dir = user_config_dir();
     match service {
         "mysql" => Ok(config_dir.join("my.cnf")),
+        "postgres" => Ok(config_dir.join("postgresql.conf")),
         "apache" | "httpd" => Ok(config_dir.join("httpd.conf")),
         "php" => Ok(config_dir.join("php.ini")),
         "phpmyadmin" => Ok(config_dir.join("phpmyadmin.conf")),
@@ -27,6 +28,7 @@ pub async fn ensure_service_config(service: &str) -> Result<(), String> {
     match service {
         "apache" | "httpd" => crate::commands::apache::ensure_apache_config().await,
         "mysql" => crate::commands::mysql::ensure_mysql_config().await,
+        "postgres" => crate::commands::postgres::ensure_postgres_config().await,
         "php" => {
             crate::commands::php::patch_php_ini();
             Ok(())
@@ -86,6 +88,7 @@ pub async fn list_config_backups(service: String) -> Result<Vec<String>, String>
 
     let config_prefix = match service.as_str() {
         "mysql" => "my.cnf",
+        "postgres" => "postgresql.conf",
         "apache" | "httpd" => "httpd.conf",
         "php" => "php.ini",
         "phpmyadmin" => "phpmyadmin.conf",
@@ -167,6 +170,7 @@ fn validate_file(service: &str, path: &std::path::Path) -> Result<(), String> {
             }
             cmd
         }
+        "postgres" => return crate::commands::postgres::validate_config_file(path),
         "php" => {
             let mut cmd =
                 create_hidden_command(&php_cli_in(&active_php_dir()).to_string_lossy());

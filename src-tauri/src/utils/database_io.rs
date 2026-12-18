@@ -46,7 +46,7 @@ pub fn dump(mut command: Command, destination: &Path) -> Result<(), String> {
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
             .spawn()
-            .map_err(|e| format!("Could not start mysqldump: {e}"))?;
+            .map_err(|e| format!("Could not start the dump tool: {e}"))?;
         let mut stderr = child.stderr.take().expect("piped stderr");
         let reader = std::thread::spawn(move || {
             let mut tail = Vec::new();
@@ -76,7 +76,7 @@ pub fn dump(mut command: Command, destination: &Path) -> Result<(), String> {
         let _ = reader.join();
         copied.map_err(|e| format!("Could not finish backup: {e}"))?;
         if !status.map_err(|e| e.to_string())?.success() {
-            return Err("mysqldump failed. Check MySQL permissions and available disk space; no completed backup was published.".into());
+            return Err("The database dump tool failed. Check the database permissions and available disk space; no completed backup was published.".into());
         }
         drop(file);
         // Hard linking on the same volume publishes atomically without replacing an existing file.

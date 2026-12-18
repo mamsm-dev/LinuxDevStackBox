@@ -1,6 +1,7 @@
 export { ApacheService } from "./apache-service";
 export { MySQLService } from "./mysql-service";
 export { PHPService } from "./php-service";
+export { PostgresService } from "./postgres-service";
 export { ServiceManager } from "./service-manager";
 
 // Reusable components

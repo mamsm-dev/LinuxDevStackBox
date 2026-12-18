@@ -7,7 +7,7 @@
  */
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ApacheService, MySQLService, PHPService } from "./index";
+import { ApacheService, MySQLService, PHPService, PostgresService } from "./index";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { ROUTES } from "@/lib/routes";
@@ -107,6 +107,8 @@ export function ServiceManager({
         isSelected={selectedService === "mysql"}
         onSelect={onSelectService ? () => onSelectService("mysql") : undefined}
       />
+
+      <PostgresService compact={compact} />
 
       <PHPService
         status={services.php}

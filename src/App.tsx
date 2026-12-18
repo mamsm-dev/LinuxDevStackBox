@@ -55,6 +55,13 @@ import { MysqlLayout } from "./pages/services/mysql/layout";
 import { MysqlOverviewPage } from "./pages/services/mysql";
 import { MysqlLogsPage } from "./pages/services/mysql/logs";
 import { MySqlConfigPage } from "./pages/services/mysql/config";
+import { PostgresLayout } from "./pages/postgres/layout";
+import { PostgresOverviewPage } from "./pages/postgres/overview";
+import { PostgresDatabasesPage } from "./pages/postgres/databases";
+import { PostgresRolesPage } from "./pages/postgres/roles";
+import { PostgresBackupsPage } from "./pages/postgres/backups";
+import { PostgresLogsPage } from "./pages/postgres/logs";
+import { PostgresConfigPage } from "./pages/postgres/config";
 import { PhpLayout } from "./pages/services/php/layout";
 import { PhpOverviewPage } from "./pages/services/php";
 import { PhpExtensionsPage } from "./pages/services/php/extensions";
@@ -251,6 +258,15 @@ function AppShell() {
               <Route index element={<MysqlOverviewPage />} />
               <Route path="logs" element={<MysqlLogsPage />} />
               <Route path="config" element={<MySqlConfigPage />} />
+            </Route>
+
+            <Route path="/services/postgres" element={<PostgresLayout />}>
+              <Route index element={<PostgresOverviewPage />} />
+              <Route path="databases" element={<PostgresDatabasesPage />} />
+              <Route path="roles" element={<PostgresRolesPage />} />
+              <Route path="backups" element={<PostgresBackupsPage />} />
+              <Route path="logs" element={<PostgresLogsPage />} />
+              <Route path="config" element={<PostgresConfigPage />} />
             </Route>
 
             <Route path="/services/php" element={<PhpLayout />}>

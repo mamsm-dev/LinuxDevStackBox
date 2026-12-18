@@ -169,6 +169,16 @@ pub async fn stop_all_services() -> Result<String, String> {
         Err(e) => results.push(format!("MySQL stop failed: {}", e)),
     }
 
+    if crate::commands::pgadmin::is_running() {
+        let _ = crate::commands::pgadmin::stop_pgadmin().await;
+    }
+    if crate::utils::postgres::is_running() {
+        match crate::commands::postgres::stop_postgres().await {
+            Ok(_) => results.push("PostgreSQL stopped".to_string()),
+            Err(e) => results.push(format!("PostgreSQL stop failed: {}", e)),
+        }
+    }
+
     match stop_apache().await {
         Ok(_) => results.push("Apache stopped".to_string()),
         Err(e) => results.push(format!("Apache stop failed: {}", e)),

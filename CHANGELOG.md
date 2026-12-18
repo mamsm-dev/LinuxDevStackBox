@@ -4,6 +4,15 @@ All notable changes to LinuxDevStackBox (a Linux port of DevStackBox) are docume
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.0]
+
+### Added
+
+- PostgreSQL support. LinuxDevStackBox runs its own instance (separate data directory, loopback only, port 5432, trusted local connections) next to MariaDB/MySQL: start/stop from a card on the Services page, log viewer, validated `postgresql.conf` editor, database list/create/drop with sizes and owners, roles (create, drop, set password), plain-SQL backup and restore with `pg_dump`/`psql`. Every query first verifies that the client reached the app's own data directory, so another PostgreSQL on the same port is never modified.
+- pgAdmin 4 can be installed from the PostgreSQL overview into a private Python environment and opened in the browser (desktop mode, no login).
+- `pgsql` and `pdo_pgsql` PHP extensions are enabled by default when installed; `scripts/install-deps.sh postgres` installs PostgreSQL, `php-pgsql` and Python.
+- Arch package lists `postgresql`, `php-pgsql` and `python` as optional dependencies.
+
 ## [0.2.5]
 
 ### Changed
