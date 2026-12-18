@@ -66,6 +66,7 @@
 <a href="#services" data-id="services"><span data-l="en">Dashboard, services & tray</span><span data-l="fa">داشبورد، سرویس‌ها و سینی سیستم</span></a>
 <a href="#databases" data-id="databases"><span data-l="en">Databases & users</span><span data-l="fa">پایگاه داده و کاربران</span></a>
 <a href="#postgresql" data-id="postgresql"><span data-l="en">PostgreSQL</span><span data-l="fa">PostgreSQL</span></a>
+<a href="#nodejs" data-id="nodejs"><span data-l="en">Node.js &amp; dev services</span><span data-l="fa">Node.js و سرویس‌ها</span></a>
 <a href="#backups" data-id="backups"><span data-l="en">Backups & restore</span><span data-l="fa">بکاپ و بازیابی</span></a>
 <a href="#config" data-id="config"><span data-l="en">Configuration editor</span><span data-l="fa">ویرایشگر تنظیمات</span></a>
 <a href="#logs" data-id="logs"><span data-l="en">Logs</span><span data-l="fa">لاگ‌ها</span></a>
@@ -248,6 +249,16 @@ sudo dnf install php-cgi php-cli php-mysqlnd           # Fedora</pre>
 <p>در صفحه‌ی اصلی <b>Install pgAdmin 4</b> را بزنید. برنامه یک محیط پایتون جدا در <code>~/.local/share/linuxdevstackbox/pgadmin</code> می‌سازد و بسته‌ی <code>pgadmin4</code> را از PyPI نصب می‌کند؛ به <code>python3</code> (در دبیان/اوبونتو همراه <code>python3-venv</code>) و اینترنت نیاز دارد و چند دقیقه طول می‌کشد. بعد از آن <b>Open</b> برنامه را روی <code>http://127.0.0.1:5050</code> بدون ورود اجرا می‌کند. سرور را با میزبان <code>127.0.0.1</code>، پورت <code>5432</code>، کاربر <code>postgres</code> و بدون رمز اضافه کنید.</p>
 <div class="note"><b>PHP:</b> اگر PHP سیستم <code>pgsql</code> و <code>pdo_pgsql</code> را داشته باشد، پروفایل‌های جدید PHP آن‌ها را خودکار فعال می‌کنند. برای پروفایل موجود از <b>Services ← PHP ← Extensions</b> استفاده کنید.</div></div>
 </section>
+<section class="doc" id="nodejs">
+  <p class="doc-group"><span data-l="en">Using the app</span><span data-l="fa">کار با برنامه</span></p>
+  <h2><span data-l="en">Node.js apps &amp; dev services</span><span data-l="fa">برنامه‌های Node.js و سرویس‌های توسعه</span></h2>
+  <div class="prose" data-l="en"><p>Install Node.js yourself (distribution packages or nvm). Apps run through a login shell, so your normal <code>node</code>, <code>npm</code> and nvm setup is used.</p>
+<p>Open <b>Node.js</b> in the sidebar and choose <b>Add app</b>. Pick the folder; a start command (<code>npm run dev</code>, <code>npm start</code> or <code>node server.js</code>) and port are detected and can be edited. <b>Start/Stop</b> controls the whole process group, <b>Logs</b> shows output, and <b>Domain</b> creates a <code>.test</code> virtual host that proxies to <code>127.0.0.1:&lt;port&gt;</code> (WebSocket supported, reachable from this computer only).</p>
+<p>The <b>Services</b> page also has optional cards for <b>Redis</b> (6379), <b>MongoDB</b> (27017) and <b>Mailpit</b> (SMTP 1025, web 8025). Install them with your distribution; if a program is not in <code>PATH</code>, put it in <code>~/.local/share/linuxdevstackbox/tools/bin</code>. Point your app's mail setting to <code>127.0.0.1:1025</code> and read mail at <code>http://127.0.0.1:8025</code>.</p></div>
+  <div class="prose" data-l="fa"><p>Node.js را خودتان نصب کنید (بسته‌ی توزیع یا nvm). برنامه‌ها از طریق login shell اجرا می‌شوند، پس تنظیمات معمول <code>node</code>، <code>npm</code> و nvm شما استفاده می‌شود.</p>
+<p>در نوار کناری <b>Node.js</b> را باز کنید و <b>Add app</b> را بزنید. پوشه را انتخاب کنید؛ دستور شروع (<code>npm run dev</code>، <code>npm start</code> یا <code>node server.js</code>) و پورت شناسایی می‌شوند و قابل ویرایش‌اند. <b>Start/Stop</b> کل گروه پردازه را کنترل می‌کند، <b>Logs</b> خروجی را نشان می‌دهد و <b>Domain</b> یک ویرچوال‌هاست <code>.test</code> می‌سازد که به <code>127.0.0.1:&lt;port&gt;</code> پروکسی می‌کند (با پشتیبانی WebSocket و فقط از همین کامپیوتر).</p>
+<p>صفحه‌ی <b>Services</b> کارت‌های اختیاری <b>Redis</b> (۶۳۷۹)، <b>MongoDB</b> (۲۷۰۱۷) و <b>Mailpit</b> (SMTP ‏۱۰۲۵، وب ۸۰۲۵) هم دارد. آن‌ها را با توزیع خود نصب کنید؛ اگر برنامه در <code>PATH</code> نبود، در <code>~/.local/share/linuxdevstackbox/tools/bin</code> بگذارید. تنظیم ایمیل برنامه را روی <code>127.0.0.1:1025</code> بگذارید و ایمیل‌ها را در <code>http://127.0.0.1:8025</code> ببینید.</p></div>
+</section>
 <section class="doc" id="backups">
   <p class="doc-group"><span data-l="en">Using the app</span><span data-l="fa">کار با برنامه</span></p>
   <h2><span data-l="en">Backups & restore</span><span data-l="fa">بکاپ و بازیابی</span></h2>
@@ -324,6 +335,9 @@ sudo dnf install php-cgi php-cli php-mysqlnd           # Fedora</pre>
 <tr><td>Apache HTTPS</td><td>8443 (443 if allowed)</td><td><code>config/httpd.conf</code></td></tr>
 <tr><td>MySQL / MariaDB</td><td>3306</td><td><code>config/my.cnf</code></td></tr>
 <tr><td>PostgreSQL</td><td>5432</td><td><code>config/postgresql.conf</code></td></tr>
+<tr><td>Redis</td><td>6379</td><td>-</td></tr>
+<tr><td>MongoDB</td><td>27017</td><td>-</td></tr>
+<tr><td>Mailpit</td><td>1025 / 8025</td><td>-</td></tr>
 <tr><td>pgAdmin 4</td><td>5050</td><td>—</td></tr>
 <tr><td>phpMyAdmin</td><td>through Apache</td><td>—</td></tr></table>
 <p>Linux does not let normal users open ports below 1024, so Apache uses 8080/8443 unless your system allows low ports:</p>

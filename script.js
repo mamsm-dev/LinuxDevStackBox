@@ -20,20 +20,20 @@
     "d4.t": "پایگاه داده و بکاپ", "d4.d": "کاربران، ایمپورت/اکسپورت و بکاپ کامل ZIP.",
     "d5.t": "عیب‌یابی", "d5.d": "پورت‌ها، سرویس‌ها، پنجره‌ی خالی و دسترسی‌ها.",
     "d6.t": "فایل‌ها و پوشه‌ها", "d6.d": "پروژه‌ها، تنظیمات، لاگ‌ها و داده‌هایتان کجاست.",
-    "cta.title": "آماده‌ی ساختن؟", "cta.sub": "LinuxDevStackBox را نصب کنید و در چند دقیقه یک استک PHP کارا داشته باشید.",
-    "foot.tag": "محیط توسعه‌ی محلی PHP برای لینوکس، رایگان.", "foot.product": "محصول", "foot.project": "پروژه", "foot.thanks": "سپاس", "foot.releases": "ریلیزها",
+    "cta.title": "آماده‌ی ساختن؟", "cta.sub": "LinuxDevStackBox را نصب کنید و در چند دقیقه یک استک PHP و Node.js کارا داشته باشید.",
+    "foot.tag": "محیط توسعه‌ی وب محلی (PHP و Node.js) برای لینوکس، رایگان.", "foot.product": "محصول", "foot.project": "پروژه", "foot.thanks": "سپاس", "foot.releases": "ریلیزها",
     "docs.title": "مستندات", "docs.lead": "همه‌چیز درباره‌ی نصب و استفاده از LinuxDevStackBox. بازنویسی‌شده برای لینوکس از <a href=\"https://www.devstackbox.com/docs\" target=\"_blank\" rel=\"noopener\">مستندات اصلی DevStackBox</a>.",
     "docs.search": "جستجو در مستندات…", "docs.contents": "فهرست", "docs.none": "هیچ بخشی با جستجوی شما مطابقت ندارد.",
     "docs.help": "چیزی کم است یا اشتباهی دیدید؟", "docs.issue": "یک Issue باز کنید",
     "nav.features": "امکانات", "nav.install": "نصب", "nav.download": "دانلود", "nav.faq": "پرسش‌ها",
     "hero.pill": "رایگان · متن‌باز · MIT",
-    "hero.title": "محیط PHP محلی شما، <em>ساخته‌شده برای لینوکس</em>",
+    "hero.title": "استک وب محلی شما برای PHP و Node.js، <em>ساخته‌شده برای لینوکس</em>",
     "hero.lead": "Apache، MariaDB/MySQL، PostgreSQL، phpMyAdmin و PHP در یک برنامه دسکتاپ. سرویس‌ها را با یک کلیک روشن کنید، پروژه‌ها و ویرچوال‌هاست‌ها را مدیریت کنید و دیگر سراغ ویرایش دستی فایل‌های تنظیمات نروید.",
     "hero.download": "دانلود", "hero.how": "راهنمای نصب",
     "hero.note": "AppImage · ‏.deb · ‏.rpm · بسته Arch · ‏x86_64",
-    "f.title": "هرچه برای ساخت سایت PHP لازم دارید",
+    "f.title": "هرچه برای ساخت پروژه‌های PHP و Node.js لازم دارید",
     "f.sub": "جایگزینی سبک برای XAMPP/LAMPP با رابط مدرن و بدون تنظیمات دستی.",
-    "f1.t": "سرویس‌ها با یک کلیک", "f1.d": "Apache، MariaDB/MySQL، PostgreSQL و PHP را از یک پنجره یا از سینی سیستم روشن، خاموش و پایش کنید.",
+    "f1.t": "سرویس‌ها با یک کلیک", "f1.d": "Apache، MariaDB/MySQL، PostgreSQL، Redis، MongoDB و Mailpit را روشن، خاموش و پایش کنید و برنامه‌های Node.js را با دامنه‌ی .test اجرا کنید، از یک پنجره یا سینی سیستم.",
     "f2.t": "چند نسخه PHP", "f2.d": "همه نسخه‌های PHP ۸.۲ تا ۸.۵ نصب‌شده روی سیستم را پیدا می‌کند و برای هر پروژه یک نسخه انتخاب می‌کنید.",
     "f3.t": "پروژه‌ها و ویرچوال‌هاست", "f3.d": "یک پوشه را در چند ثانیه به دامنه <code>.test</code> وصل کنید. ورودی‌های hosts با polkit برایتان مدیریت می‌شود.",
     "f4.t": "HTTPS محلی", "f4.d": "یک مرجع گواهی محلی می‌سازد و آن را در سیستم و مرورگرها معتبر می‌کند.",
@@ -82,7 +82,7 @@
     const docsPage = document.body.classList.contains("docs-page");
     document.title = docsPage
       ? (lang === "fa" ? "مستندات - LinuxDevStackBox" : "Documentation - LinuxDevStackBox")
-      : (lang === "fa" ? "LinuxDevStackBox - محیط توسعه محلی PHP برای لینوکس" : "LinuxDevStackBox - Local PHP development environment for Linux");
+      : (lang === "fa" ? "LinuxDevStackBox - محیط توسعه وب محلی (PHP و Node.js) برای لینوکس" : "LinuxDevStackBox - Local web development environment for PHP and Node.js on Linux");
     try { localStorage.setItem("lang", lang); } catch {}
     renderDownloads();
   }
