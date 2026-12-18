@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LinuxDevStackBox - Local PHP development environment for Linux</title>
-  <meta name="description" content="Apache, MariaDB/MySQL, phpMyAdmin and PHP in one desktop app for Linux. AppImage, deb, rpm and Arch packages.">
+  <meta name="description" content="Apache, MariaDB/MySQL, PostgreSQL, phpMyAdmin and PHP in one desktop app for Linux. AppImage, deb, rpm and Arch packages.">
   <meta name="color-scheme" content="dark light">
   <meta property="og:title" content="LinuxDevStackBox - Local PHP development environment for Linux">
-  <meta property="og:description" content="Apache, MariaDB/MySQL, phpMyAdmin and PHP in one desktop app for Linux. AppImage, deb, rpm and Arch packages.">
+  <meta property="og:description" content="Apache, MariaDB/MySQL, PostgreSQL, phpMyAdmin and PHP in one desktop app for Linux. AppImage, deb, rpm and Arch packages.">
   <meta property="og:image" content="https://mamsm-dev.github.io/LinuxDevStackBox/assets/og.jpg">
   <meta property="og:image:width" content="1672">
   <meta property="og:image:height" content="941">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="LinuxDevStackBox">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LinuxDevStackBox - Local PHP development environment for Linux">
-  <meta name="twitter:description" content="Apache, MariaDB/MySQL, phpMyAdmin and PHP in one desktop app for Linux. AppImage, deb, rpm and Arch packages.">
+  <meta name="twitter:description" content="Apache, MariaDB/MySQL, PostgreSQL, phpMyAdmin and PHP in one desktop app for Linux. AppImage, deb, rpm and Arch packages.">
   <meta name="twitter:image" content="https://mamsm-dev.github.io/LinuxDevStackBox/assets/og.jpg">
   <link rel="canonical" href="https://mamsm-dev.github.io/LinuxDevStackBox/">
   <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -53,7 +53,7 @@
       <div class="hero-text">
         <span class="pill"><i class="dot"></i><span data-i18n="hero.pill">Free · Open source · MIT</span></span>
         <h1 data-i18n="hero.title">Your local PHP stack, <em>made for Linux</em></h1>
-        <p class="lead" data-i18n="hero.lead">Apache, MariaDB/MySQL, phpMyAdmin and PHP in one desktop app. Start your services with a click, manage projects and virtual hosts, and forget about editing config files.</p>
+        <p class="lead" data-i18n="hero.lead">Apache, MariaDB/MySQL, PostgreSQL, phpMyAdmin and PHP in one desktop app. Start your services with a click, manage projects and virtual hosts, and forget about editing config files.</p>
         <div class="cta">
           <a class="btn primary lg" href="#download" id="hero-dl"><svg class="i " aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="hero.download">Download</span> <small id="hero-ver"></small></a>
           <a class="btn ghost lg" href="docs.html"><svg class="i " aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="hero.docs">Read the docs</span></a>
@@ -91,7 +91,7 @@
   <section class="stack">
     <div class="wrap">
       <ul class="chips">
-        <li>Apache 2.4</li><li>MariaDB / MySQL</li><li>phpMyAdmin</li><li>PHP 8.2 – 8.5</li><li>Local HTTPS</li><li>.test domains</li><li>Tauri + React</li>
+        <li>Apache 2.4</li><li>MariaDB / MySQL</li><li>PostgreSQL</li><li>phpMyAdmin</li><li>PHP 8.2 – 8.5</li><li>Local HTTPS</li><li>.test domains</li><li>Tauri + React</li>
       </ul>
     </div>
   </section>
@@ -111,11 +111,11 @@
       <h2 data-i18n="f.title">Everything you need to build PHP sites</h2>
       <p class="sub" data-i18n="f.sub">A lightweight alternative to XAMPP/LAMPP, with a modern interface and none of the manual setup.</p>
       <div class="grid">
-      <article class="feat reveal"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-zap"/></svg></div><h3 data-i18n="f1.t">One-click services</h3><p data-i18n="f1.d">Start, stop and monitor Apache, MariaDB/MySQL and PHP from one window or from the system tray.</p></article>
+      <article class="feat reveal"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-zap"/></svg></div><h3 data-i18n="f1.t">One-click services</h3><p data-i18n="f1.d">Start, stop and monitor Apache, MariaDB/MySQL, PostgreSQL and PHP from one window or from the system tray.</p></article>
       <article class="feat reveal"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-code"/></svg></div><h3 data-i18n="f2.t">Multiple PHP versions</h3><p data-i18n="f2.d">Detects every PHP 8.2–8.5 installed on your system and lets you pick a version per project.</p></article>
       <article class="feat reveal"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-globe"/></svg></div><h3 data-i18n="f3.t">Projects & virtual hosts</h3><p data-i18n="f3.d">Point a folder at a <code>.test</code> domain in seconds. Hosts entries are managed for you through polkit.</p></article>
       <article class="feat reveal"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-lock"/></svg></div><h3 data-i18n="f4.t">Local HTTPS</h3><p data-i18n="f4.d">Generates a local certificate authority and trusts it in your system and browsers.</p></article>
-      <article class="feat reveal"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-db"/></svg></div><h3 data-i18n="f5.t">Database tools</h3><p data-i18n="f5.d">Create, import, export and back up databases and users, with phpMyAdmin built in.</p></article>
+      <article class="feat reveal"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-db"/></svg></div><h3 data-i18n="f5.t">Database tools</h3><p data-i18n="f5.d">Create, import, export and back up MySQL and PostgreSQL databases, roles and users, with phpMyAdmin built in and pgAdmin 4 one click away.</p></article>
       <article class="feat reveal"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-wrench"/></svg></div><h3 data-i18n="f6.t">Configs, logs, terminal</h3><p data-i18n="f6.d">Edit configuration with backups, read logs live and open a terminal with PHP ready in PATH.</p></article>
       <article class="feat reveal"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-download"/></svg></div><h3 data-i18n="f7.t">Import from XAMPP</h3><p data-i18n="f7.d">Bring your existing <code>/opt/lampp</code> projects over without starting from scratch.</p></article>
       <article class="feat reveal"><div class="ic"><svg class="i " aria-hidden="true"><use href="#i-refresh"/></svg></div><h3 data-i18n="f8.t">Built-in updates</h3><p data-i18n="f8.d">Checks GitHub for new releases and offers to update, verifying every download with a checksum.</p></article>
@@ -179,6 +179,7 @@
         <p class="muted small" data-i18n="i.ai3">If the AppImage does not start, install FUSE (<code>libfuse2</code>). A blank window? Run it with <code>WEBKIT_DISABLE_DMABUF_RENDERER=1</code>.</p>
       </div>
       <p class="muted small center" data-i18n="i.after">After installing, open LinuxDevStackBox, start Apache and MySQL, then visit <code>http://localhost:8080/</code> and <code>http://localhost:8080/phpmyadmin/</code>.</p>
+      <p class="muted small center" data-i18n="i.pg">PostgreSQL is optional: install <code>postgresql</code> (and <code>php-pgsql</code>), or run <code>bash scripts/install-deps.sh postgres</code>. The app runs its own instance on port 5432, so keep the system <code>postgresql</code> service disabled.</p>
     </div>
   </section>
 
@@ -219,6 +220,7 @@
       <details><summary data-i18n="q2.q">Where are my projects and data?</summary><p data-i18n="q2.a">Projects live in <code>~/LinuxDevStackBox/www</code>. Configuration, logs and databases are in <code>~/.local/share/linuxdevstackbox</code>.</p></details>
       <details><summary data-i18n="q3.q">How do I add another PHP version?</summary><p data-i18n="q3.a">Install it with your package manager (for example <code>php8.4-cgi</code> from the Ondřej PPA). LinuxDevStackBox detects it automatically.</p></details>
       <details><summary data-i18n="q4.q">Will it conflict with the Apache/MariaDB services of my distribution?</summary><p data-i18n="q4.a">The app runs its own instances. If MariaDB from systemd already uses port 3306, stop it with <code>sudo systemctl disable --now mariadb</code> or change the port in the app.</p></details>
+      <details><summary data-i18n="q6.q">Does it support PostgreSQL?</summary><p data-i18n="q6.a">Yes, since v0.3.0. Install PostgreSQL from your distribution, then start it from the Services page. You get databases, roles, backup/restore, logs, a config editor and an optional one-click pgAdmin 4.</p></details>
       <details><summary data-i18n="q5.q">What is the relation to DevStackBox?</summary><p data-i18n="q5.a">LinuxDevStackBox is a Linux port of the Windows project <a href="https://github.com/DevStackBox/DevStackBox" target="_blank" rel="noopener">DevStackBox</a> by Nomad Programmer, maintained by mamsm-dev.</p></details>
     </div>
   </section>

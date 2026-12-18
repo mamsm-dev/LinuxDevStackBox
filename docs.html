@@ -65,6 +65,7 @@
 <div class="side-group"><h5><span data-l="en">Using the app</span><span data-l="fa">کار با برنامه</span></h5>
 <a href="#services" data-id="services"><span data-l="en">Dashboard, services & tray</span><span data-l="fa">داشبورد، سرویس‌ها و سینی سیستم</span></a>
 <a href="#databases" data-id="databases"><span data-l="en">Databases & users</span><span data-l="fa">پایگاه داده و کاربران</span></a>
+<a href="#postgresql" data-id="postgresql"><span data-l="en">PostgreSQL</span><span data-l="fa">PostgreSQL</span></a>
 <a href="#backups" data-id="backups"><span data-l="en">Backups & restore</span><span data-l="fa">بکاپ و بازیابی</span></a>
 <a href="#config" data-id="config"><span data-l="en">Configuration editor</span><span data-l="fa">ویرایشگر تنظیمات</span></a>
 <a href="#logs" data-id="logs"><span data-l="en">Logs</span><span data-l="fa">لاگ‌ها</span></a>
@@ -217,6 +218,36 @@ sudo dnf install php-cgi php-cli php-mysqlnd           # Fedora</pre>
 <div class="note"><b>رمز root:</b> نصب تازه رمز <code>root</code> خالی دارد. از صفحه‌ی Users یکی بگذارید؛ فقط یادآوری شروع برنامه چیزی را عوض نمی‌کند. اگر رمز را جای دیگری عوض کنید، اعتبار ذخیره‌شده‌ی برنامه ممکن است ناهماهنگ شود.</div>
 <p>خطای احراز هویت با «فهرست خالی» فرق دارد: روشن بودن MySQL و درستی پورت و اعتبارنامه را بررسی کنید. هرگز برای «حل» مشکل ورود، یک پوشه‌ی داده‌ی خالی تازه نسازید.</p></div>
 </section>
+<section class="doc" id="postgresql">
+  <p class="doc-group"><span data-l="en">Using the app</span><span data-l="fa">کار با برنامه</span></p>
+  <h2><span data-l="en">PostgreSQL</span><span data-l="fa">PostgreSQL</span></h2>
+  <div class="prose" data-l="en"><p>PostgreSQL is optional. Install it first: <code>postgresql</code> (Debian, Ubuntu, Arch) or <code>postgresql-server</code> (Fedora), plus <code>php-pgsql</code> for PHP, or run <code>bash scripts/install-deps.sh postgres</code>.</p>
+<p>The app starts <b>its own instance</b>: data in <code>~/.local/share/linuxdevstackbox/postgres-data</code>, listening on <code>127.0.0.1:5432</code>, superuser <code>postgres</code>. Connections from this computer are trusted, so no password is needed. Keep the distribution's own <code>postgresql</code> service disabled; it would use the same port.</p>
+<h4>Start and stop</h4>
+<p>Use the <b>PostgreSQL</b> card on <b>Services</b> or open <b>Services → PostgreSQL</b>. The first start runs <code>initdb</code> (UTF-8). If the data was created by another major version the app refuses to start and tells you which version to install. The overview has a copyable connection string such as <code>postgresql://postgres@127.0.0.1:5432/postgres</code>.</p>
+<h4>Databases and roles</h4>
+<ul><li><b>Databases</b> lists every non-system database with owner, table and view counts and size. Create (optionally choosing an owner), back up or drop. Dropping disconnects sessions and cannot be undone; <code>postgres</code>, <code>template0</code> and <code>template1</code> are protected.</li><li><b>Roles</b> creates login roles (optional password, <code>CREATEDB</code>, <code>SUPERUSER</code>), changes or removes passwords and drops roles. A role that still owns a database cannot be dropped. Passwords are only enforced if you change <code>pg_hba.conf</code> yourself.</li></ul>
+<h4>Backups</h4>
+<p>Plain SQL dumps from <code>pg_dump</code>/<code>pg_dumpall</code> are saved in <code>~/.local/share/linuxdevstackbox/backups/postgres</code>. A single-database backup includes <code>CREATE DATABASE</code>, so it restores by itself. <b>Restore from .sql file</b> runs a dump through <code>psql</code>; enter a database name to restore into it (created if missing) or leave it empty for dumps that create their own database. Dumps made with <code>--clean</code> replace existing objects.</p>
+<h4>Logs and config</h4>
+<p><b>Logs</b> shows the end of <code>postgres.log</code>. <b>Config</b> edits <code>postgresql.conf</code> and checks it with <code>postgres -C</code> before saving, so a broken file is never written. Restart PostgreSQL to apply changes.</p>
+<h4>pgAdmin 4</h4>
+<p>Choose <b>Install pgAdmin 4</b> on the overview. The app creates a private Python environment in <code>~/.local/share/linuxdevstackbox/pgadmin</code> and installs <code>pgadmin4</code> from PyPI; this needs <code>python3</code> (with <code>python3-venv</code> on Debian/Ubuntu) and internet access, and takes a few minutes. Afterwards <b>Open</b> starts pgAdmin on <code>http://127.0.0.1:5050</code> without a login. Add a server with host <code>127.0.0.1</code>, port <code>5432</code>, user <code>postgres</code>, no password.</p>
+<div class="note"><b>PHP:</b> when the system PHP provides <code>pgsql</code> and <code>pdo_pgsql</code>, new PHP profiles enable them automatically. For an existing profile use <b>Services → PHP → Extensions</b>.</div></div>
+  <div class="prose" data-l="fa"><p>PostgreSQL اختیاری است. ابتدا آن را نصب کنید: <code>postgresql</code> (دبیان، اوبونتو، Arch) یا <code>postgresql-server</code> (فدورا) و برای PHP بسته‌ی <code>php-pgsql</code>، یا <code>bash scripts/install-deps.sh postgres</code> را اجرا کنید.</p>
+<p>برنامه <b>نمونه‌ی مستقل خودش</b> را اجرا می‌کند: داده در <code>~/.local/share/linuxdevstackbox/postgres-data</code>، گوش دادن روی <code>127.0.0.1:5432</code> و سوپریوزر <code>postgres</code>. اتصال‌های همین کامپیوتر مورد اعتماد هستند و رمز لازم نیست. سرویس <code>postgresql</code> خود توزیع را غیرفعال نگه دارید؛ از همان پورت استفاده می‌کند.</p>
+<h4>روشن و خاموش کردن</h4>
+<p>از کارت <b>PostgreSQL</b> در <b>Services</b> یا <b>Services ← PostgreSQL</b> استفاده کنید. اولین شروع <code>initdb</code> (UTF-8) را اجرا می‌کند. اگر داده با نسخه‌ی اصلی دیگری ساخته شده باشد، برنامه شروع نمی‌کند و نسخه‌ی لازم را می‌گوید. در صفحه‌ی اصلی رشته‌ی اتصال قابل کپی مانند <code>postgresql://postgres@127.0.0.1:5432/postgres</code> هست.</p>
+<h4>دیتابیس‌ها و نقش‌ها</h4>
+<ul><li><b>Databases</b> همه‌ی دیتابیس‌های غیرسیستمی را با مالک، تعداد جدول و view و اندازه نشان می‌دهد. می‌توانید بسازید (با انتخاب مالک)، بکاپ بگیرید یا حذف کنید. حذف، نشست‌ها را قطع می‌کند و برگشت‌پذیر نیست؛ <code>postgres</code>، <code>template0</code> و <code>template1</code> محافظت می‌شوند.</li><li><b>Roles</b> نقش‌های قابل ورود می‌سازد (رمز، <code>CREATEDB</code>، <code>SUPERUSER</code> اختیاری)، رمز را عوض یا حذف می‌کند و نقش را حذف می‌کند. نقشی که هنوز مالک دیتابیس است حذف نمی‌شود. رمز فقط وقتی اعمال می‌شود که خودتان <code>pg_hba.conf</code> را تغییر دهید.</li></ul>
+<h4>بکاپ</h4>
+<p>دامپ‌های SQL ساده از <code>pg_dump</code>/<code>pg_dumpall</code> در <code>~/.local/share/linuxdevstackbox/backups/postgres</code> ذخیره می‌شوند. بکاپ یک دیتابیس شامل <code>CREATE DATABASE</code> است و خودش بازیابی می‌شود. <b>Restore from .sql file</b> دامپ را با <code>psql</code> اجرا می‌کند؛ نام دیتابیس را بنویسید تا داخل آن بازیابی شود (اگر نباشد ساخته می‌شود) یا برای دامپ‌هایی که خودشان دیتابیس می‌سازند خالی بگذارید. دامپ‌های ساخته‌شده با <code>--clean</code> آبجکت‌های موجود را جایگزین می‌کنند.</p>
+<h4>لاگ و تنظیمات</h4>
+<p><b>Logs</b> انتهای <code>postgres.log</code> را نشان می‌دهد. <b>Config</b> فایل <code>postgresql.conf</code> را ویرایش و پیش از ذخیره با <code>postgres -C</code> بررسی می‌کند؛ پس فایل خراب هرگز نوشته نمی‌شود. برای اعمال تغییرات PostgreSQL را دوباره راه‌اندازی کنید.</p>
+<h4>pgAdmin 4</h4>
+<p>در صفحه‌ی اصلی <b>Install pgAdmin 4</b> را بزنید. برنامه یک محیط پایتون جدا در <code>~/.local/share/linuxdevstackbox/pgadmin</code> می‌سازد و بسته‌ی <code>pgadmin4</code> را از PyPI نصب می‌کند؛ به <code>python3</code> (در دبیان/اوبونتو همراه <code>python3-venv</code>) و اینترنت نیاز دارد و چند دقیقه طول می‌کشد. بعد از آن <b>Open</b> برنامه را روی <code>http://127.0.0.1:5050</code> بدون ورود اجرا می‌کند. سرور را با میزبان <code>127.0.0.1</code>، پورت <code>5432</code>، کاربر <code>postgres</code> و بدون رمز اضافه کنید.</p>
+<div class="note"><b>PHP:</b> اگر PHP سیستم <code>pgsql</code> و <code>pdo_pgsql</code> را داشته باشد، پروفایل‌های جدید PHP آن‌ها را خودکار فعال می‌کنند. برای پروفایل موجود از <b>Services ← PHP ← Extensions</b> استفاده کنید.</div></div>
+</section>
 <section class="doc" id="backups">
   <p class="doc-group"><span data-l="en">Using the app</span><span data-l="fa">کار با برنامه</span></p>
   <h2><span data-l="en">Backups & restore</span><span data-l="fa">بکاپ و بازیابی</span></h2>
@@ -292,6 +323,8 @@ sudo dnf install php-cgi php-cli php-mysqlnd           # Fedora</pre>
 <tr><td>Apache HTTP</td><td>8080 (80 if allowed)</td><td><code>config/httpd.conf</code></td></tr>
 <tr><td>Apache HTTPS</td><td>8443 (443 if allowed)</td><td><code>config/httpd.conf</code></td></tr>
 <tr><td>MySQL / MariaDB</td><td>3306</td><td><code>config/my.cnf</code></td></tr>
+<tr><td>PostgreSQL</td><td>5432</td><td><code>config/postgresql.conf</code></td></tr>
+<tr><td>pgAdmin 4</td><td>5050</td><td>—</td></tr>
 <tr><td>phpMyAdmin</td><td>through Apache</td><td>—</td></tr></table>
 <p>Linux does not let normal users open ports below 1024, so Apache uses 8080/8443 unless your system allows low ports:</p>
 <pre class="code">sudo sysctl net.ipv4.ip_unprivileged_port_start=80</pre>
@@ -304,6 +337,8 @@ sudo systemctl disable --now mariadb apache2   # stop the system services (names
 <tr><td>Apache HTTP</td><td>۸۰۸۰ (در صورت اجازه ۸۰)</td><td><code>config/httpd.conf</code></td></tr>
 <tr><td>Apache HTTPS</td><td>۸۴۴۳ (در صورت اجازه ۴۴۳)</td><td><code>config/httpd.conf</code></td></tr>
 <tr><td>MySQL / MariaDB</td><td>۳۳۰۶</td><td><code>config/my.cnf</code></td></tr>
+<tr><td>PostgreSQL</td><td>۵۴۳۲</td><td><code>config/postgresql.conf</code></td></tr>
+<tr><td>pgAdmin 4</td><td>۵۰۵۰</td><td>—</td></tr>
 <tr><td>phpMyAdmin</td><td>از طریق Apache</td><td>—</td></tr></table>
 <p>لینوکس به کاربر عادی اجازه‌ی باز کردن پورت زیر ۱۰۲۴ را نمی‌دهد، برای همین Apache از ۸۰۸۰/۸۴۴۳ استفاده می‌کند، مگر اینکه سیستم شما پورت‌های پایین را مجاز کند:</p>
 <pre class="code">sudo sysctl net.ipv4.ip_unprivileged_port_start=80</pre>
@@ -322,7 +357,7 @@ sudo systemctl disable --now mariadb apache2   # توقف سرویس‌های س
 <tr><td>Configuration</td><td><code>…/config</code> (<code>httpd.conf</code>, <code>my.cnf</code>, <code>php.ini</code>, <code>vhosts.json</code>)</td></tr>
 <tr><td>Config backups</td><td><code>…/config-backups</code></td></tr>
 <tr><td>Logs and archives</td><td><code>…/logs</code></td></tr>
-<tr><td>Databases</td><td><code>…/mysql-data</code></td></tr>
+<tr><td>Databases</td><td><code>…/mysql-data</code>, <code>…/postgres-data</code></td></tr>
 <tr><td>Full backups</td><td><code>…/backups/full</code></td></tr>
 <tr><td>PHP runtime links</td><td><code>…/php</code></td></tr>
 <tr><td>phpMyAdmin (user copy)</td><td><code>…/phpmyadmin-app</code></td></tr>
@@ -335,7 +370,7 @@ sudo systemctl disable --now mariadb apache2   # توقف سرویس‌های س
 <tr><td>تنظیمات</td><td><code>…/config</code> (<code>httpd.conf</code>، <code>my.cnf</code>، <code>php.ini</code>، <code>vhosts.json</code>)</td></tr>
 <tr><td>بکاپ تنظیمات</td><td><code>…/config-backups</code></td></tr>
 <tr><td>لاگ‌ها و آرشیوها</td><td><code>…/logs</code></td></tr>
-<tr><td>دیتابیس‌ها</td><td><code>…/mysql-data</code></td></tr>
+<tr><td>دیتابیس‌ها</td><td><code>…/mysql-data</code>, <code>…/postgres-data</code></td></tr>
 <tr><td>بکاپ‌های کامل</td><td><code>…/backups/full</code></td></tr>
 <tr><td>لینک‌های runtime پی‌اچ‌پی</td><td><code>…/php</code></td></tr>
 <tr><td>phpMyAdmin (نسخه‌ی کاربر)</td><td><code>…/phpmyadmin-app</code></td></tr>
